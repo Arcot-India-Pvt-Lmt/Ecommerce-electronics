@@ -1,0 +1,38 @@
+[
+  {
+    "id": "cat_switchgear",
+    "name": "Switchgear",
+    "slug": "switchgear",
+    "description": "Switchgear catalog category",
+    "image": "",
+    "icon": "",
+    "sortOrder": 10
+  },
+  {
+    "id": "cat_switches-and-sockets",
+    "name": "Switches and Sockets",
+    "slug": "switches-and-sockets",
+    "description": "Switches and Sockets catalog category",
+    "image": "",
+    "icon": "",
+    "sortOrder": 20
+  },
+  {
+    "id": "cat_control-gear-and-signalling-devices",
+    "name": "Control Gear & Signalling Devices",
+    "slug": "control-gear-and-signalling-devices",
+    "description": "Control Gear & Signalling Devices catalog category",
+    "image": "",
+    "icon": "",
+    "sortOrder": 30
+  },
+  {
+    "id": "cat_electrical-products",
+    "name": "Electrical Products",
+    "slug": "electrical-products",
+    "description": "Electrical Products catalog category",
+    "image": "",
+    "icon": "",
+    "sortOrder": 40
+  }
+]

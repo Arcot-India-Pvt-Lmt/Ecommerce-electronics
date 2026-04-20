@@ -1,0 +1,88 @@
+[
+  {
+    "product_name": "Siemens Sinova 3VJ1 MCCB 100 A, 4 Pole, 10 kA, Fixed Overload & Short Circuit Protection",
+    "slug": "siemens-sinova-3vj1-mccb-100a-4p",
+    "brand": "SIEMENS",
+    "sku": "3VJ1100-4GE32-0AA0",
+    "price": "₹2244.60",
+    "old_price": "₹6235.00",
+    "category": "Low Voltage Switchgears",
+    "subcategory": "Moulded Case Circuit Breaker",
+    "child_category": "Sinova MCCB",
+    "product_url": "https://example.com/siemens-3vj1-mccb",
+    "images": [
+      "https://cdn.example.com/products/siemens-3vj1.jpg"
+    ],
+    "documents": [
+      {
+        "label": "Datasheet",
+        "type": "pdf",
+        "url": "https://cdn.example.com/docs/siemens-3vj1.pdf"
+      }
+    ],
+    "stock": "In Stock",
+    "specifications": {
+      "Ampere/Current Rating": "100 A",
+      "No. Of Poles": "4 Pole",
+      "Breaking Capacity Icu": "10 kA",
+      "Current Setting Type": "Fixed",
+      "Series": "Sinova 3VJ1",
+      "Standard": "IEC 60947-2"
+    }
+  },
+  {
+    "product_name": "Schneider Electric ComPacT NSX160F MCCB 160 A, 4 Pole, 36 kA, Thermal Magnetic Trip Unit",
+    "brand": "Schneider",
+    "sku": "LV430630",
+    "price": "26235.00",
+    "mrp": "30957.30",
+    "category": "Switchgear",
+    "subcategory": "MCCB",
+    "child_category": "",
+    "product_url": "https://example.com/schneider-nsx160f",
+    "image": "https://cdn.example.com/products/schneider-nsx160f.webp",
+    "documents": [
+      "https://cdn.example.com/docs/schneider-nsx160f.pdf"
+    ],
+    "availability": "available",
+    "specifications": [
+      {
+        "label": "Current Rating",
+        "value": "160 A"
+      },
+      {
+        "label": "No of Poles",
+        "value": "4 Pole"
+      },
+      {
+        "label": "Breaking Capacity",
+        "value": "36 kA"
+      },
+      {
+        "label": "Trip Type",
+        "value": "Thermal Magnetic"
+      },
+      {
+        "label": "Material",
+        "value": "Thermoplastic"
+      }
+    ]
+  },
+  {
+    "product_name": "Delta VFD015CB21A-20 AC Motor Drive 1.5 kW, 1 Phase, 230 V",
+    "brand": "Delta",
+    "sku": "",
+    "price": "₹4850.00",
+    "category": "Industrial Automation",
+    "subcategory": "VFD",
+    "child_category": "Variable Frequency Drives",
+    "images": [],
+    "stock_status": "Limited Stock",
+    "specifications": {
+      "Motor Rating": "1.5 kW",
+      "No. Of Phase": "1 Phase",
+      "Input Voltage": "230 V",
+      "Frequency": "50 Hz"
+    }
+  }
+]

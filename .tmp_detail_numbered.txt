@@ -1,0 +1,1401 @@
+    1: import { useLocation, useNavigate, useParams } from "react-router-dom";
+    2: import { useEffect, useMemo, useRef, useState } from "react";
+    3: import {
+    4:   addCartItem,
+    5:   addEnquiryItem,
+    6:   addWishlistItem,
+    7:   slugify,
+    8: } from "../data/appCore";
+    9: import { findRelatedProductByRoute } from "../data/catalog/catalogIndex";
+   10: import ProductTileCard from "../components/ProductTileCard";
+   11: import {
+   12:   ChevronLeft,
+   13:   ChevronRight,
+   14:   ChevronDown,
+   15:   Minus,
+   16:   Plus,
+   17:   PackageCheck,
+   18:   Truck,
+   19:   BadgeCheck,
+   20:   ShieldCheck,
+   21: } from "lucide-react";
+   22: 
+   23: const SPEC_DEFINITIONS = [
+   24:   ["currentRating", "Ampere/Current Rating"],
+   25:   ["noOfPoles", "No. Of Poles"],
+   26:   ["breakingCapacity", "Breaking Capacity Icu"],
+   27:   ["currentSettingType", "Current Setting Type"],
+   28:   ["motorRating", "Motor Rating"],
+   29:   ["inputVoltage", "Input Voltage"],
+   30:   ["noOfPhase", "No. Of Phase"],
+   31:   ["color", "Color"],
+   32:   ["mountingType", "Mounting Type"],
+   33:   ["series", "Series"],
+   34:   ["frequency", "Frequency"],
+   35:   ["material", "Material"],
+   36:   ["protectionType", "Protection Type"],
+   37: ];
+   38: 
+   39: function formatPrice(value) {
+   40:   if (!value) return "";
+   41:   const text = String(value).trim();
+   42:   return text.startsWith("₹") ? text : `₹${text}`;
+   43: }
+   44: 
+   45: function extractNumber(value) {
+   46:   const num = Number(String(value || "").replace(/[^\d.]/g, ""));
+   47:   return Number.isFinite(num) ? num : 0;
+   48: }
+   49: 
+   50: function getFixedSpecValue(product, key) {
+   51:   return product?.specifications?.fixed?.[key] || "";
+   52: }
+   53: 
+   54: function extractSpec(product = {}) {
+   55:   const title = product?.title || "";
+   56:   const text = String(title);
+   57: 
+   58:   const ampMatch = text.match(/(?:^|[^a-z0-9])(\d+(\.\d+)?\s+A)\b/i);
+   59:   const poleMatch = text.match(/(\d+\s*Pole)/i);
+   60:   const kaMatch = text.match(/(?:^|[^a-z0-9])(\d+(\.\d+)?\s+kA)\b/i);
+   61: 
+   62:   let settingType = "";
+   63:   if (/Fixed/i.test(text)) settingType = "Fixed";
+   64:   else if (/Adjustable/i.test(text)) settingType = "Adjustable";
+   65: 
+   66:   return {
+   67:     currentRating: getFixedSpecValue(product, "currentRating") || (ampMatch ? ampMatch[1] : ""),
+   68:     noOfPoles: getFixedSpecValue(product, "noOfPoles") || (poleMatch ? poleMatch[1] : ""),
+   69:     breakingCapacity: getFixedSpecValue(product, "breakingCapacity") || (kaMatch ? kaMatch[1] : ""),
+   70:     currentSettingType:
+   71:       getFixedSpecValue(product, "currentSettingType") ||
+   72:       getFixedSpecValue(product, "protectionType") ||
+   73:       settingType,
+   74:     motorRating: getFixedSpecValue(product, "motorRating"),
+   75:     inputVoltage: getFixedSpecValue(product, "inputVoltage"),
+   76:     noOfPhase: getFixedSpecValue(product, "noOfPhase"),
+   77:     color: getFixedSpecValue(product, "color"),
+   78:     mountingType: getFixedSpecValue(product, "mountingType"),
+   79:     series: getFixedSpecValue(product, "series"),
+   80:     frequency: getFixedSpecValue(product, "frequency"),
+   81:     material: getFixedSpecValue(product, "material"),
+   82:     protectionType: getFixedSpecValue(product, "protectionType"),
+   83:   };
+   84: }
+   85: 
+   86: function cleanUrl(url = "") {
+   87:   return String(url).replace(/&amp;/g, "&").split("?")[0];
+   88: }
+   89: 
+   90: function toMainImage(url) {
+   91:   const base = cleanUrl(url);
+   92:   return `${base}?width=600&height=720&store=default&image-type=image`;
+   93: }
+   94: 
+   95: function toThumbImage(url) {
+   96:   const base = cleanUrl(url);
+   97:   return `${base}?width=88&height=110&store=default&image-type=thumbnail`;
+   98: }
+   99: 
+  100: function buildGallery(product) {
+  101:   const productImages = [];
+  102:   if (product?.image) productImages.push(product.image);
+  103:   if (Array.isArray(product?.gallery)) productImages.push(...product.gallery);
+  104:   if (Array.isArray(product?.images)) productImages.push(...product.images);
+  105: 
+  106:   const unique = [...new Set(productImages.filter(Boolean).map(cleanUrl))];
+  107: 
+  108:   return unique.slice(0, 6);
+  109: }
+  110: 
+  111: function buildPdfDownloadName(title = "") {
+  112:   const base = String(title || "product-pdf")
+  113:     .toLowerCase()
+  114:     .replace(/[^a-z0-9]+/g, "-")
+  115:     .replace(/^-+|-+$/g, "");
+  116: 
+  117:   return `${base || "product-pdf"}.pdf`;
+  118: }
+  119: 
+  120: function displaySpecValue(value) {
+  121:   return value || "Not specified";
+  122: }
+  123: 
+  124: function getDocumentLabel(document, index) {
+  125:   return document?.label || document?.name || document?.type || `Document ${index + 1}`;
+  126: }
+  127: 
+  128: function getProductDocuments(product = {}) {
+  129:   const documents = Array.isArray(product?.documents)
+  130:     ? product.documents
+  131:         .filter((document) => document?.url)
+  132:         .map((document, index) => ({
+  133:           ...document,
+  134:           label: getDocumentLabel(document, index),
+  135:         }))
+  136:     : [];
+  137: 
+  138:   const directDocumentUrl =
+  139:     product?.pdfUrl || product?.pdf || product?.datasheetUrl || product?.datasheet || "";
+  140: 
+  141:   if (!directDocumentUrl || documents.some((document) => document.url === directDocumentUrl)) {
+  142:     return documents;
+  143:   }
+  144: 
+  145:   return [{ label: "Product PDF", url: directDocumentUrl }, ...documents];
+  146: }
+  147: 
+  148: function getProductIdentityValues(product = {}) {
+  149:   return [product.id, product.sku, product.slug, product.referenceNo, product.code, product.title]
+  150:     .filter(Boolean)
+  151:     .map((value) => slugify(value));
+  152: }
+  153: 
+  154: function isSameProduct(left, right) {
+  155:   const leftValues = new Set(getProductIdentityValues(left));
+  156:   return getProductIdentityValues(right).some((value) => leftValues.has(value));
+  157: }
+  158: 
+  159: function InfoRow({ label, value }) {
+  160:   if (!value) return null;
+  161: 
+  162:   return (
+  163:     <tr className="border-b border-[#e9edf3] last:border-b-0">
+  164:       <th className="w-[170px] bg-[#fafafa] px-3 py-4 text-left text-[12px] font-semibold text-[#1f2937] sm:w-[220px] sm:px-5 sm:text-[13px] md:w-[260px]">
+  165:         {label}
+  166:       </th>
+  167:       <td className="px-3 py-4 text-[12px] leading-[1.65] text-[#475569] sm:px-5 sm:text-[13px]">
+  168:         {value}
+  169:       </td>
+  170:     </tr>
+  171:   );
+  172: }
+  173: 
+  174: function ProductImageFallback() {
+  175:   return (
+  176:     <div className="flex h-full min-h-[180px] w-full flex-col items-center justify-center rounded-[12px] border border-dashed border-[#d1d5db] bg-white px-5 py-8 text-center">
+  177:       <PackageCheck size={24} className="text-[#94a3b8]" />
+  178:       <p className="mt-3 text-[14px] font-semibold text-[#64748b]">
+  179:         Product image unavailable
+  180:       </p>
+  181:       <p className="mt-1 text-[12px] leading-[1.5] text-[#94a3b8]">
+  182:         The catalog can still be used for specs, pricing, and documents.
+  183:       </p>
+  184:     </div>
+  185:   );
+  186: }
+  187: 
+  188: function SpecOptionControl({ label, value, iconSize = 16, onClick }) {
+  189:   return (
+  190:     <div>
+  191:       <label className="mb-1.5 block text-[11px] font-semibold text-[#111827] md:mb-2 md:text-[13px]">
+  192:         {label}
+  193:       </label>
+  194:       <button
+  195:         type="button"
+  196:         onClick={onClick}
+  197:         aria-label={`View all specifications for ${label}`}
+  198:         className="flex h-[44px] w-full items-center justify-between rounded-[10px] border border-[#d7dde5] bg-white px-3 text-left text-[12px] text-[#111827] shadow-sm transition hover:border-[#b8c4d6] hover:bg-[#fafafa] md:h-[48px] md:rounded-[12px] md:px-4 md:text-[14px]"
+  199:       >
+  200:         <span className="truncate">{displaySpecValue(value)}</span>
+  201:         <ChevronDown size={iconSize} className="shrink-0 text-[#64748b]" />
+  202:       </button>
+  203:     </div>
+  204:   );
+  205: }
+  206: 
+  207: function RelatedCard({ item, onClick }) {
+  208:   return (
+  209:     <ProductTileCard
+  210:       onClick={onClick}
+  211:       title={item?.title}
+  212:       image={item?.image}
+  213:       imageAlt={item?.title}
+  214:       price={item?.price ? formatPrice(item.price) : ""}
+  215:       oldPrice={item?.oldPrice ? formatPrice(item.oldPrice) : ""}
+  216:       savingsText={item?.save || ""}
+  217:       secondaryBadge={item?.discount || ""}
+  218:       eyebrow={item?.brandName || item?.subcategoryName || ""}
+  219:       meta={item?.sku || item?.referenceNo || item?.code || ""}
+  220:       imageWrapClassName="h-[180px]"
+  221:       titleClassName="text-[14px]"
+  222:       className="p-4"
+  223:     />
+  224:   );
+  225: }
+  226: 
+  227: export default function ProductDetailPage() {
+  228:   const navigate = useNavigate();
+  229:   const { categorySlug, relatedSlug } = useParams();
+  230:   const { state } = useLocation();
+  231: 
+  232:   const routeProductData = useMemo(
+  233:     () => findRelatedProductByRoute(categorySlug, relatedSlug),
+  234:     [categorySlug, relatedSlug]
+  235:   );
+  236:   const product = useMemo(
+  237:     () => state?.product || routeProductData.product || null,
+  238:     [routeProductData.product, state]
+  239:   );
+  240:   const parentProduct =
+  241:     state?.parentProduct || routeProductData.parentProduct || "";
+  242:   const brandName =
+  243:     state?.brandName || state?.brand?.name || routeProductData.brandName || "";
+  244:   const notFound = !product;
+  245: 
+  246:   const gallery = useMemo(() => buildGallery(product), [product]);
+  247:   const [activeImage, setActiveImage] = useState(0);
+  248:   const [qty, setQty] = useState(1);
+  249:   const [activeTab, setActiveTab] = useState("details");
+  250:   const [showSpecifications, setShowSpecifications] = useState(false);
+  251:   const [showProductPdf, setShowProductPdf] = useState(false);
+  252:   const hasGallery = gallery.length > 0;
+  253:   const hasMultipleImages = gallery.length > 1;
+  254:   const activeGalleryIndex = hasGallery
+  255:     ? Math.min(activeImage, gallery.length - 1)
+  256:     : 0;
+  257: 
+  258:   const thumbsRef = useRef(null);
+  259:   const specsRef = useRef(null);
+  260:   const pdfRef = useRef(null);
+  261: 
+  262:   useEffect(() => {
+  263:     const container = thumbsRef.current;
+  264:     if (!container) return;
+  265: 
+  266:     const activeThumb = container.querySelector(
+  267:       `[data-thumb-index="${activeGalleryIndex}"]`
+  268:     );
+  269: 
+  270:     if (activeThumb) {
+  271:       activeThumb.scrollIntoView({
+  272:         behavior: "smooth",
+  273:         inline: "center",
+  274:         block: "nearest",
+  275:       });
+  276:     }
+  277:   }, [activeGalleryIndex]);
+  278: 
+  279:   const specs = useMemo(() => extractSpec(product), [product]);
+  280:   const specRows = useMemo(
+  281:     () => SPEC_DEFINITIONS.map(([key, label]) => [label, specs[key]]).filter(([, value]) => value),
+  282:     [specs]
+  283:   );
+  284:   const productDocuments = useMemo(() => getProductDocuments(product), [product]);
+  285:   const productPdfUrl = productDocuments[0]?.url || "";
+  286:   const productPdfDownloadName = useMemo(() => buildPdfDownloadName(product?.title), [product?.title]);
+  287: 
+  288:   const title =
+  289:     product?.title ||
+  290:     "Product";
+  291: 
+  292:   const code = product?.referenceNo || product?.code || "—";
+  293: 
+  294:   const basePriceText = product?.price || "";
+  295:   const price = formatPrice(basePriceText) || "Price on request";
+  296:   const numericPrice = extractNumber(basePriceText);
+  297: 
+  298:   const approxTax = numericPrice
+  299:     ? `₹${(numericPrice * 1.18).toFixed(2)}`
+  300:     : "Price on request";
+  301: 
+  302:   const gstValue = numericPrice
+  303:     ? `₹${(numericPrice * 0.18).toFixed(2)}`
+  304:     : "As applicable";
+  305: 
+  306:   const oldPrice = formatPrice(product?.oldPrice || "");
+  307:   const hasOldPrice = Boolean(oldPrice);
+  308:   const discount = product?.discount || "";
+  309:   const stock = "IN STOCK";
+  310:   const dispatchText = product?.dispatch || "From Yeshwanthpur Warehouse , Bangalore";
+  311: 
+  312:   const moreInfo = [
+  313:     ["Brand", brandName || "—"],
+  314:     ["Category", categorySlug?.replace(/-/g, " ") || "Product"],
+  315:     ["Parent Product", parentProduct || "—"],
+  316:     ["Related Product", relatedSlug?.replace(/-/g, " ") || "—"],
+  317:     ["Reference No", code],
+  318:     ...specRows,
+  319:     ["Discount", discount || "—"],
+  320:     ["Price", price],
+  321:     ["Old Price", oldPrice || "—"],
+  322:     ["Savings", product?.save || "—"],
+  323:     ["Badge", product?.badge || "—"],
+  324:   ];
+  325: 
+  326:   const keyFeatures = [
+  327:     brandName ? `${brandName} product` : null,
+  328:     ...specRows.slice(0, 5).map(([label, value]) => `${label}: ${value}`),
+  329:     product?.badge ? `${product.badge} tagged product` : null,
+  330:   ].filter(Boolean);
+  331:   const visibleKeyFeatures = keyFeatures.length
+  332:     ? keyFeatures
+  333:     : ["Structured specifications are not available for this product yet."];
+  334:   const detailIntro = [
+  335:     brandName,
+  336:     title,
+  337:     "is shown here using the selected product data. Pricing, discount, title, images, and derived specifications are based on the clicked product.",
+  338:   ]
+  339:     .filter(Boolean)
+  340:     .join(" ");
+  341: 
+  342:   const relatedProducts = useMemo(() => {
+  343:     const rawRelatedProducts = Array.isArray(product?.relatedProducts)
+  344:       ? product.relatedProducts
+  345:       : [];
+  346: 
+  347:     return rawRelatedProducts.filter((item) => !isSameProduct(product, item));
+  348:   }, [product]);
+  349:   if (notFound) {
+  350:     return (
+  351:       <section className="min-h-screen bg-[linear-gradient(180deg,#ffffff_0%,#fafafa_100%)] px-4 py-8 md:px-8">
+  352:         <div className="mx-auto max-w-[960px] rounded-[18px] border border-[#e5e7eb] bg-white p-8 text-center shadow-sm">
+  353:           <h1 className="text-[26px] font-bold text-[#111827]">Product not found</h1>
+  354:           <p className="mt-3 text-[15px] text-[#475569]">
+  355:             This product link is no longer available or the URL is incomplete.
+  356:           </p>
+  357:           <button
+  358:             type="button"
+  359:             onClick={() => navigate(-1)}
+  360:             className="mt-6 inline-flex rounded-[12px] bg-[#111111] px-5 py-3 text-[14px] font-semibold text-white transition hover:bg-[#000000]"
+  361:           >
+  362:             Go Back
+  363:           </button>
+  364:         </div>
+  365:       </section>
+  366:     );
+  367:   }
+  368: 
+  369:   const showPrevImage = () => {
+  370:     if (!hasMultipleImages) return;
+  371:     setActiveImage((prev) => {
+  372:       const safePrevious = Math.min(prev, gallery.length - 1);
+  373:       return safePrevious === 0 ? gallery.length - 1 : safePrevious - 1;
+  374:     });
+  375:   };
+  376: 
+  377:   const showNextImage = () => {
+  378:     if (!hasMultipleImages) return;
+  379:     setActiveImage((prev) => (Math.min(prev, gallery.length - 1) + 1) % gallery.length);
+  380:   };
+  381: 
+  382:   const scrollThumbsLeft = () => {
+  383:     thumbsRef.current?.scrollBy({ left: -220, behavior: "smooth" });
+  384:   };
+  385: 
+  386:   const scrollThumbsRight = () => {
+  387:     thumbsRef.current?.scrollBy({ left: 220, behavior: "smooth" });
+  388:   };
+  389: 
+  390:   const handleViewAllSpecifications = () => {
+  391:     setShowSpecifications((prev) => {
+  392:       const next = !prev;
+  393: 
+  394:       if (next) {
+  395:         setActiveTab("details");
+  396: 
+  397:         setTimeout(() => {
+  398:           specsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  399:         }, 120);
+  400:       }
+  401: 
+  402:       return next;
+  403:     });
+  404:   };
+  405: 
+  406:   const handleOpenSpecifications = () => {
+  407:     setShowSpecifications(true);
+  408:     setActiveTab("details");
+  409: 
+  410:     setTimeout(() => {
+  411:       specsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  412:     }, 120);
+  413:   };
+  414: 
+  415:   const handleToggleProductPdf = () => {
+  416:     setShowProductPdf((prev) => {
+  417:       const next = !prev;
+  418: 
+  419:       if (next) {
+  420:         setTimeout(() => {
+  421:           pdfRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  422:         }, 120);
+  423:       }
+  424: 
+  425:       return next;
+  426:     });
+  427:   };
+  428: 
+  429:   const handleAddToCart = () => {
+  430:     const payload = {
+  431:       product,
+  432:       qty,
+  433:       brandName,
+  434:       parentProduct,
+  435:       categorySlug,
+  436:     };
+  437: 
+  438:     addCartItem(payload);
+  439:   };
+  440: 
+  441:   const handleAddToEnquiry = () => {
+  442:     const payload = {
+  443:       product,
+  444:       qty,
+  445:       brandName,
+  446:       parentProduct,
+  447:       categorySlug,
+  448:       relatedSlug,
+  449:     };
+  450: 
+  451:     addEnquiryItem(payload);
+  452:   };
+  453: 
+  454:   const handleAddToWishlist = () => {
+  455:     addWishlistItem({
+  456:       product,
+  457:       brandName,
+  458:       parentProduct,
+  459:       categorySlug,
+  460:       relatedSlug,
+  461:     });
+  462:   };
+  463: 
+  464:   const handleRelatedProductClick = (item) => {
+  465:     if (!item) return;
+  466: 
+  467:     const nextCategorySlug = item.categorySlug || categorySlug || slugify(routeProductData.categoryName || "");
+  468:     const nextRelatedSlug = item.slug || slugify(item.title || "");
+  469: 
+  470:     if (!nextCategorySlug || !nextRelatedSlug) return;
+  471: 
+  472:     setActiveImage(0);
+  473:     setShowSpecifications(false);
+  474:     setShowProductPdf(false);
+  475:     setActiveTab("details");
+  476: 
+  477:     navigate(`/slider-inner/${nextCategorySlug}/${nextRelatedSlug}`, {
+  478:       state: {
+  479:         product: item,
+  480:         parentProduct: item.productFamilyName || parentProduct,
+  481:         brandName: item.brandName || brandName,
+  482:       },
+  483:     });
+  484:   };
+  485: 
+  486:   return (
+  487:     <section className="min-h-screen bg-[linear-gradient(180deg,#ffffff_0%,#fafafa_100%)] px-4 py-4 sm:px-5 sm:py-5 lg:px-6 lg:py-6">
+  488:       <div className="page-shell">
+  489:         <div className="space-y-4 md:hidden">
+  490:           <div className="rounded-[18px] border border-[#e8edf3] bg-white p-3 shadow-[0_12px_40px_rgba(15,23,42,0.05)]">
+  491:             <div className="relative overflow-hidden rounded-[14px] border border-[#e5e7eb] bg-[linear-gradient(180deg,#fafafa_0%,#f8f8f8_100%)]">
+  492:               <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-[linear-gradient(180deg,rgba(255,255,255,0.95)_0%,rgba(255,255,255,0)_100%)]" />
+  493:               <div className="relative flex h-[230px] items-center justify-center overflow-hidden rounded-[14px]">
+  494:                 {hasGallery ? (
+  495:                   <img
+  496:                     src={toMainImage(gallery[activeGalleryIndex])}
+  497:                     alt={title}
+  498:                     className="max-h-[230px] w-auto max-w-full object-contain transition-all duration-200"
+  499:                   />
+  500:                 ) : (
+  501:                   <ProductImageFallback />
+  502:                 )}
+  503: 
+  504:                 {hasMultipleImages ? (
+  505:                   <button
+  506:                     type="button"
+  507:                     onClick={showPrevImage}
+  508:                     className="absolute left-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#e5e7eb] bg-white/95 text-[#6b7280] shadow-sm"
+  509:                   >
+  510:                     <ChevronLeft size={18} />
+  511:                   </button>
+  512:                 ) : null}
+  513: 
+  514:                 {hasMultipleImages ? (
+  515:                   <button
+  516:                     type="button"
+  517:                     onClick={showNextImage}
+  518:                     className="absolute right-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#e5e7eb] bg-white/95 text-[#6b7280] shadow-sm"
+  519:                   >
+  520:                     <ChevronRight size={18} />
+  521:                   </button>
+  522:                 ) : null}
+  523:               </div>
+  524:             </div>
+  525: 
+  526:             {hasMultipleImages ? (
+  527:               <div className="mt-4 flex items-center gap-2">
+  528:                 <button
+  529:                   type="button"
+  530:                   onClick={scrollThumbsLeft}
+  531:                   className="shrink-0 text-[#9ca3af]"
+  532:                 >
+  533:                   <ChevronLeft size={24} />
+  534:                 </button>
+  535: 
+  536:                 <div
+  537:                   ref={thumbsRef}
+  538:                   className="flex flex-1 items-center gap-3 overflow-x-auto pb-2 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+  539:                 >
+  540:                   {gallery.map((img, index) => (
+  541:                     <button
+  542:                       key={`${img}-${index}`}
+  543:                       data-thumb-index={index}
+  544:                       type="button"
+  545:                       onClick={() => setActiveImage(index)}
+  546:                       className={`relative h-[72px] min-w-[64px] shrink-0 overflow-hidden rounded-[12px] border bg-[#f7f7f7] p-1.5 transition-all duration-200 ${
+  547:                         activeGalleryIndex === index
+  548:                           ? "border-[#111111] ring-2 ring-[#111111]"
+  549:                           : "border-[#ebebeb]"
+  550:                       }`}
+  551:                     >
+  552:                       <img
+  553:                         src={toThumbImage(img)}
+  554:                         alt={`thumb-${index}`}
+  555:                         className="h-full w-full rounded-[10px] object-cover"
+  556:                       />
+  557:                     </button>
+  558:                   ))}
+  559:                 </div>
+  560: 
+  561:                 <button
+  562:                   type="button"
+  563:                   onClick={scrollThumbsRight}
+  564:                   className="shrink-0 text-[#9ca3af]"
+  565:                 >
+  566:                   <ChevronRight size={24} />
+  567:                 </button>
+  568:               </div>
+  569:             ) : null}
+  570: 
+  571:             <div className="mt-4 rounded-[16px] border border-[#e8edf3] bg-[linear-gradient(180deg,#fbfbfc_0%,#f4f6f9_100%)] p-4 shadow-[0_12px_40px_rgba(15,23,42,0.04)]">
+  572:               <div className="mb-3 flex flex-wrap items-center gap-2">
+  573:                 <span className="inline-flex items-center gap-1 rounded-full bg-[#f3f4f6] px-3 py-1 text-[11px] font-semibold text-[#111111]">
+  574:                   <BadgeCheck size={13} />
+  575:                   Genuine Product
+  576:                 </span>
+  577:                 <span className="inline-flex items-center gap-1 rounded-full bg-[#f3f4f6] px-3 py-1 text-[11px] font-semibold text-[#111111]">
+  578:                   <ShieldCheck size={13} />
+  579:                   Secure Purchase
+  580:                 </span>
+  581:               </div>
+  582: 
+  583:               <h1 className="break-words text-[16px] font-semibold leading-[1.35] text-[#111827]">
+  584:                 {title}
+  585:               </h1>
+  586:               <div className="mt-1 text-[13px] font-semibold text-[#374151]">{code}</div>
+  587: 
+  588:               <div className="mt-4 text-[13px] font-semibold text-[#6b7280]">
+  589:                 {approxTax} Incl. of Taxes
+  590:               </div>
+  591: 
+  592:               <div className="mt-2 flex flex-wrap items-end gap-x-2 gap-y-1.5">
+  593:                 <span className="text-[22px] font-bold leading-none text-[#111111]">
+  594:                   {price}
+  595:                 </span>
+  596:                 <span className="text-[13px] font-semibold text-[#1f2147]">
+  597:                   Each + GST {gstValue}
+  598:                 </span>
+  599:               </div>
+  600: 
+  601:               <div className="mt-3 flex items-center gap-2 text-[13px]">
+  602:                 {hasOldPrice ? (
+  603:                   <span className="font-semibold text-[#8b8b8b] line-through">{oldPrice}</span>
+  604:                 ) : null}
+  605:                 {hasOldPrice && discount ? <span className="text-[#8b8b8b]">|</span> : null}
+  606:                 {discount ? (
+  607:                   <span className="font-semibold text-[#111111]">{discount} Off</span>
+  608:                 ) : null}
+  609:                 {!hasOldPrice && !discount ? (
+  610:                   <span className="font-semibold text-[#6b7280]">Best available price</span>
+  611:                 ) : null}
+  612:               </div>
+  613: 
+  614:               <div className="mt-3.5 flex items-center gap-2 text-[14px] font-bold text-[#374151]">
+  615:                 <PackageCheck size={18} />
+  616:                 <span>{stock}</span>
+  617:               </div>
+  618: 
+  619:               <div className="mt-4 flex items-center gap-3">
+  620:                 <span className="text-[14px] font-semibold text-[#111111]">Quantity :</span>
+  621: 
+  622:                 <button
+  623:                   type="button"
+  624:                   onClick={() => setQty((q) => Math.max(1, q - 1))}
+  625:                   className="flex h-9 w-9 items-center justify-center rounded-full bg-[#111111] text-white"
+  626:                 >
+  627:                   <Minus size={16} />
+  628:                 </button>
+  629: 
+  630:                 <div className="flex h-9 w-[64px] items-center justify-center rounded-[8px] border border-[#d1d5db] bg-white text-[15px] text-[#111827]">
+  631:                   {qty}
+  632:                 </div>
+  633: 
+  634:                 <button
+  635:                   type="button"
+  636:                   onClick={() => setQty((q) => q + 1)}
+  637:                   className="flex h-9 w-9 items-center justify-center rounded-full bg-[#111111] text-white"
+  638:                 >
+  639:                   <Plus size={16} />
+  640:                 </button>
+  641:               </div>
+  642: 
+  643:               <button
+  644:                 type="button"
+  645:                 onClick={handleAddToCart}
+  646:                 className="mt-4 h-[48px] w-full rounded-[12px] bg-[linear-gradient(135deg,#111111_0%,#183d72_100%)] text-[15px] font-semibold text-white shadow-[0_12px_24px_rgba(31,77,143,0.22)]"
+  647:               >
+  648:                 Add to Cart
+  649:               </button>
+  650: 
+  651:               <div className="mt-3 grid grid-cols-2 gap-3">
+  652:                 <button
+  653:                   type="button"
+  654:                   onClick={handleAddToEnquiry}
+  655:                   className="inline-flex h-[44px] items-center justify-center rounded-[12px] border border-[#374151] bg-white px-3 text-[13px] font-semibold text-[#0f172a] shadow-sm"
+  656:                 >
+  657:                   Add To Enquiry
+  658:                 </button>
+  659: 
+  660:                 <button
+  661:                   type="button"
+  662:                   onClick={handleAddToWishlist}
+  663:                   className="inline-flex h-[44px] items-center justify-center rounded-[12px] border border-[#d1d5db] bg-[#f8fafc] px-3 text-[13px] font-semibold text-[#374151]"
+  664:                 >
+  665:                   Save To Wishlist
+  666:                 </button>
+  667:               </div>
+  668:             </div>
+  669:           </div>
+  670: 
+  671:           <div className="grid grid-cols-2 gap-3">
+  672:             <div className="rounded-[18px] border border-[#e8edf3] bg-white p-3 shadow-[0_12px_40px_rgba(15,23,42,0.05)]">
+  673:               <h2 className="text-[14px] font-bold text-[#111827]">Configuration</h2>
+  674:               <div className="mt-3 space-y-3">
+  675:                 <SpecOptionControl
+  676:                   label="Ampere/Current Rating"
+  677:                   value={specs.currentRating}
+  678:                   onClick={handleOpenSpecifications}
+  679:                 />
+  680: 
+  681:                 <SpecOptionControl
+  682:                   label="No. Of Poles"
+  683:                   value={specs.noOfPoles}
+  684:                   onClick={handleOpenSpecifications}
+  685:                 />
+  686: 
+  687:                 <SpecOptionControl
+  688:                   label="Breaking Capacity"
+  689:                   value={specs.breakingCapacity}
+  690:                   onClick={handleOpenSpecifications}
+  691:                 />
+  692: 
+  693:                 <SpecOptionControl
+  694:                   label="Setting Type"
+  695:                   value={specs.currentSettingType}
+  696:                   onClick={handleOpenSpecifications}
+  697:                 />
+  698:               </div>
+  699: 
+  700:               <button
+  701:                 type="button"
+  702:                 onClick={handleViewAllSpecifications}
+  703:                 className="mt-3 inline-flex h-[42px] w-full items-center justify-center rounded-[10px] border border-[#d7dde5] px-3 text-[12px] font-semibold text-[#111111]"
+  704:               >
+  705:                 View All Specifications
+  706:               </button>
+  707: 
+  708:               <button
+  709:                 type="button"
+  710:                 onClick={handleToggleProductPdf}
+  711:                 className="mt-2.5 inline-flex h-[42px] w-full items-center justify-center rounded-[10px] border border-[#d7dde5] px-3 text-[12px] font-semibold text-[#111111]"
+  712:               >
+  713:                 Product Documents
+  714:               </button>
+  715:             </div>
+  716: 
+  717:             <div className="rounded-[18px] border border-[#e8edf3] bg-white p-3 shadow-[0_12px_40px_rgba(15,23,42,0.05)]">
+  718:               <h2 className="text-[14px] font-bold text-[#111827]">Delivery & Location</h2>
+  719: 
+  720:               <div className="mt-3 space-y-3">
+  721:                 <div className="rounded-[12px] border border-[#374151] bg-white p-3 shadow-sm">
+  722:                   <div className="flex items-start gap-2">
+  723:                     <Truck size={16} className="mt-0.5 text-[#374151]" />
+  724:                     <div>
+  725:                       <h4 className="text-[12px] font-semibold text-[#111827]">
+  726:                         Dispatch by Today
+  727:                       </h4>
+  728:                       <p className="mt-1 text-[11px] leading-[1.45] text-[#374151]">
+  729:                         {dispatchText}
+  730:                       </p>
+  731:                     </div>
+  732:                   </div>
+  733:                 </div>
+  734: 
+  735:                 <div className="rounded-[12px] border border-[#d1d5db] bg-white p-3 shadow-sm">
+  736:                   <div className="flex items-start gap-2">
+  737:                     <PackageCheck size={16} className="mt-0.5 text-[#64748b]" />
+  738:                     <div>
+  739:                       <h4 className="text-[12px] font-semibold text-[#111827]">
+  740:                         Delivery
+  741:                       </h4>
+  742:                       <p className="mt-1 text-[11px] leading-[1.45] text-[#374151]">
+  743:                         Click for Delivery Timeline
+  744:                       </p>
+  745:                     </div>
+  746:                   </div>
+  747:                 </div>
+  748: 
+  749:                 <div className="rounded-[12px] border border-[#d1d5db] bg-[#f8fafc] p-3">
+  750:                   <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#64748b]">
+  751:                     Location
+  752:                   </p>
+  753:                   <div className="mt-1.5 text-[13px] font-semibold text-[#111827]">
+  754:                     Mylavaram, 521228
+  755:                   </div>
+  756:                   <button
+  757:                     type="button"
+  758:                     className="mt-2 text-[12px] font-medium text-[#111111] underline"
+  759:                   >
+  760:                     Change
+  761:                   </button>
+  762:                 </div>
+  763:               </div>
+  764:             </div>
+  765:           </div>
+  766: 
+  767:           <div className="space-y-4">
+  768:             <div className="rounded-[18px] border border-[#e5e7eb] bg-white p-4 shadow-[0_10px_30px_rgba(15,23,42,0.05)]">
+  769:               <div className="flex items-center justify-between gap-3">
+  770:                 <h2 className="text-[18px] font-bold text-[#111827]">Product Information</h2>
+  771:                 <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#64748b]">
+  772:                   Details
+  773:                 </span>
+  774:               </div>
+  775: 
+  776:               {showSpecifications ? (
+  777:                 <div ref={specsRef} className="mt-4">
+  778:                   <div className="overflow-hidden rounded-[16px] border border-[#e5e7eb] bg-white">
+  779:                     <div className="border-b border-[#e5e7eb] bg-[#fafafa] px-4 py-3 text-[14px] font-semibold text-[#111827]">
+  780:                       More Information
+  781:                     </div>
+  782: 
+  783:                     <div className="overflow-x-auto">
+  784:                       <table className="w-full border-collapse">
+  785:                         <tbody>
+  786:                           {moreInfo.map(([label, value]) => (
+  787:                             <InfoRow key={label} label={label} value={value} />
+  788:                           ))}
+  789:                         </tbody>
+  790:                       </table>
+  791:                     </div>
+  792:                   </div>
+  793: 
+  794:                   <div className="mt-4 overflow-hidden rounded-[16px] border border-[#e5e7eb] bg-white">
+  795:                     <div className="flex border-b border-[#e5e7eb]">
+  796:                       <button
+  797:                         type="button"
+  798:                         onClick={() => setActiveTab("details")}
+  799:                         className={`flex-1 px-4 py-3 text-[13px] font-medium ${
+  800:                           activeTab === "details"
+  801:                             ? "bg-white text-[#111827]"
+  802:                             : "bg-[#f8f8f8] text-[#64748b]"
+  803:                         }`}
+  804:                       >
+  805:                         Product Details
+  806:                       </button>
+  807:                       <button
+  808:                         type="button"
+  809:                         onClick={() => setActiveTab("features")}
+  810:                         className={`flex-1 border-l border-[#e5e7eb] px-4 py-3 text-[13px] font-medium ${
+  811:                           activeTab === "features"
+  812:                             ? "bg-white text-[#111827]"
+  813:                             : "bg-[#f8f8f8] text-[#64748b]"
+  814:                         }`}
+  815:                       >
+  816:                         Key Features
+  817:                       </button>
+  818:                     </div>
+  819: 
+  820:                     {activeTab === "details" ? (
+  821:                       <div className="px-4 py-4">
+  822:                         <p className="text-[13px] leading-[1.75] text-[#374151]">
+  823:                           {detailIntro}
+  824:                         </p>
+  825:                       </div>
+  826:                     ) : (
+  827:                       <div className="px-4 py-4">
+  828:                         <ul className="list-disc space-y-2 pl-5 text-[13px] text-[#374151]">
+  829:                           {visibleKeyFeatures.map((feature) => (
+  830:                             <li key={feature}>{feature}</li>
+  831:                           ))}
+  832:                         </ul>
+  833:                       </div>
+  834:                     )}
+  835:                   </div>
+  836:                 </div>
+  837:               ) : null}
+  838: 
+  839:               {showProductPdf ? (
+  840:                 <div ref={pdfRef} className={showSpecifications ? "mt-4" : "mt-4"}>
+  841:                   <div className="overflow-hidden rounded-[16px] border border-[#e5e7eb] bg-white">
+  842:                     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e5e7eb] px-4 py-3">
+  843:                       <h3 className="text-[15px] font-bold text-[#111827]">Product Documents</h3>
+  844: 
+  845:                       {productPdfUrl ? (
+  846:                         <a
+  847:                           href={productPdfUrl}
+  848:                           download={productPdfDownloadName}
+  849:                           target="_blank"
+  850:                           rel="noreferrer"
+  851:                           className="inline-flex h-[36px] items-center justify-center rounded-[10px] border border-[#111111] px-3 text-[12px] font-semibold text-[#111111]"
+  852:                         >
+  853:                           Download PDF
+  854:                         </a>
+  855:                       ) : null}
+  856:                     </div>
+  857: 
+  858:                     {productPdfUrl ? (
+  859:                       <>
+  860:                         <iframe
+  861:                           id="product-pdf-panel"
+  862:                           title="product-pdf"
+  863:                           src={productPdfUrl}
+  864:                           className="h-[300px] w-full"
+  865:                         />
+  866:                         {productDocuments.length > 1 ? (
+  867:                           <div className="border-t border-[#e5e7eb] px-4 py-3">
+  868:                             <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#64748b]">
+  869:                               Available documents
+  870:                             </p>
+  871:                             <div className="mt-2 flex flex-wrap gap-2">
+  872:                               {productDocuments.map((document) => (
+  873:                                 <a
+  874:                                   key={`${document.label}-${document.url}`}
+  875:                                   href={document.url}
+  876:                                   target="_blank"
+  877:                                   rel="noreferrer"
+  878:                                   className="rounded-full border border-[#d7dde5] px-3 py-1.5 text-[12px] font-semibold text-[#111111]"
+  879:                                 >
+  880:                                   {document.label}
+  881:                                 </a>
+  882:                               ))}
+  883:                             </div>
+  884:                           </div>
+  885:                         ) : null}
+  886:                       </>
+  887:                     ) : (
+  888:                       <div id="product-pdf-panel" className="px-4 py-8 text-[13px] text-[#64748b]">
+  889:                         Datasheet or manual links are not available for this product yet.
+  890:                       </div>
+  891:                     )}
+  892:                   </div>
+  893:                 </div>
+  894:               ) : null}
+  895: 
+  896:               {!showSpecifications && !showProductPdf ? (
+  897:                 <p className="mt-4 text-[13px] leading-[1.7] text-[#64748b]">
+  898:                   Use the configuration buttons above to view full specifications or open
+  899:                   the product PDF.
+  900:                 </p>
+  901:               ) : null}
+  902:             </div>
+  903:           </div>
+  904: 
+  905:           {relatedProducts.length > 0 ? (
+  906:             <div className="rounded-[18px] border border-[#e5e7eb] bg-white p-4 shadow-[0_10px_30px_rgba(15,23,42,0.05)]">
+  907:               <h2 className="text-[18px] font-bold text-[#111827]">
+  908:                 Regularly Bought Together
+  909:               </h2>
+  910: 
+  911:               <div className="mt-4 grid grid-cols-2 gap-3">
+  912:                   {relatedProducts.map((item, index) => (
+  913:                   <RelatedCard
+  914:                     key={`${item?.id || item?.sku || item?.title}-${index}`}
+  915:                     item={item}
+  916:                     onClick={() => handleRelatedProductClick(item)}
+  917:                   />
+  918:                 ))}
+  919:               </div>
+  920:             </div>
+  921:           ) : null}
+  922: 
+  923:           <div className="rounded-[18px] border border-[#e5e7eb] bg-white p-4 shadow-[0_10px_30px_rgba(15,23,42,0.05)]">
+  924:             <h2 className="text-[18px] font-bold text-[#111827]">Why Choose Us</h2>
+  925:             <div className="mt-4 grid grid-cols-2 gap-3">
+  926:               <div className="rounded-[14px] border border-[#e5e7eb] bg-[#fafafa] p-3">
+  927:                 <BadgeCheck size={18} className="text-[#111111]" />
+  928:                 <p className="mt-3 text-[13px] font-semibold text-[#111827]">Genuine Products</p>
+  929:                 <p className="mt-1 text-[11px] leading-[1.5] text-[#64748b]">
+  930:                   Trusted inventory with accurate product data.
+  931:                 </p>
+  932:               </div>
+  933:               <div className="rounded-[14px] border border-[#e5e7eb] bg-[#fafafa] p-3">
+  934:                 <Truck size={18} className="text-[#111111]" />
+  935:                 <p className="mt-3 text-[13px] font-semibold text-[#111827]">Fast Dispatch</p>
+  936:                 <p className="mt-1 text-[11px] leading-[1.5] text-[#64748b]">
+  937:                   Delivery guidance and dispatch support in one place.
+  938:                 </p>
+  939:               </div>
+  940:               <div className="rounded-[14px] border border-[#e5e7eb] bg-[#fafafa] p-3">
+  941:                 <ShieldCheck size={18} className="text-[#111111]" />
+  942:                 <p className="mt-3 text-[13px] font-semibold text-[#111827]">Secure Orders</p>
+  943:                 <p className="mt-1 text-[11px] leading-[1.5] text-[#64748b]">
+  944:                   Safe cart, enquiry, and wishlist actions.
+  945:                 </p>
+  946:               </div>
+  947:               <div className="rounded-[14px] border border-[#e5e7eb] bg-[#fafafa] p-3">
+  948:                 <PackageCheck size={18} className="text-[#111111]" />
+  949:                 <p className="mt-3 text-[13px] font-semibold text-[#111827]">Clear Specs</p>
+  950:                 <p className="mt-1 text-[11px] leading-[1.5] text-[#64748b]">
+  951:                   Easy access to specifications and technical PDFs.
+  952:                 </p>
+  953:               </div>
+  954:             </div>
+  955:           </div>
+  956:         </div>
+  957: 
+  958:         <div className="hidden md:block">
+  959:         <div className="grid grid-cols-12 gap-4 lg:gap-5">
+  960:           <div className="col-span-12 xl:col-span-7 2xl:col-span-8">
+  961:             <div className="grid grid-cols-12 gap-4 lg:gap-6">
+  962:               <div className="col-span-12 lg:col-span-5">
+  963:                 <div className="rounded-[18px] border border-[#e8edf3] bg-white p-3 shadow-[0_12px_40px_rgba(15,23,42,0.05)]">
+  964:                   <div className="relative overflow-hidden rounded-[14px] border border-[#e5e7eb] bg-[linear-gradient(180deg,#fafafa_0%,#f8f8f8_100%)]">
+  965:                     <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[linear-gradient(180deg,rgba(255,255,255,0.95)_0%,rgba(255,255,255,0)_100%)]" />
+  966:                     <div className="relative flex h-[220px] items-center justify-center overflow-hidden rounded-[14px] sm:h-[270px] lg:h-[300px] xl:h-[320px]">
+  967:                       {hasGallery ? (
+  968:                         <img
+  969:                           src={toMainImage(gallery[activeGalleryIndex])}
+  970:                           alt={title}
+  971:                           className="max-h-[220px] w-auto max-w-full object-contain transition-all duration-200 sm:max-h-[280px] lg:max-h-[330px] xl:max-h-[350px]"
+  972:                         />
+  973:                       ) : (
+  974:                         <ProductImageFallback />
+  975:                       )}
+  976: 
+  977:                       {hasMultipleImages ? (
+  978:                         <button
+  979:                           type="button"
+  980:                           onClick={showPrevImage}
+  981:                           className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#e5e7eb] bg-white/95 text-[#6b7280] shadow-sm transition hover:bg-white"
+  982:                         >
+  983:                           <ChevronLeft size={18} />
+  984:                         </button>
+  985:                       ) : null}
+  986: 
+  987:                       {hasMultipleImages ? (
+  988:                         <button
+  989:                           type="button"
+  990:                           onClick={showNextImage}
+  991:                           className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#e5e7eb] bg-white/95 text-[#6b7280] shadow-sm transition hover:bg-white"
+  992:                         >
+  993:                           <ChevronRight size={18} />
+  994:                         </button>
+  995:                       ) : null}
+  996:                     </div>
+  997:                   </div>
+  998: 
+  999:                   {hasMultipleImages ? (
+ 1000:                     <div className="mt-5 flex items-center gap-2 sm:gap-3">
+ 1001:                       <button
+ 1002:                         type="button"
+ 1003:                         onClick={scrollThumbsLeft}
+ 1004:                         className="shrink-0 text-[#9ca3af] transition hover:text-[#475569]"
+ 1005:                       >
+ 1006:                         <ChevronLeft size={28} />
+ 1007:                       </button>
+ 1008: 
+ 1009:                       <div
+ 1010:                         ref={thumbsRef}
+ 1011:                         className="flex flex-1 items-center gap-4 overflow-x-auto scroll-smooth pb-2"
+ 1012:                         style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+ 1013:                       >
+ 1014:                         {gallery.map((img, index) => (
+ 1015:                           <button
+ 1016:                             key={`${img}-${index}`}
+ 1017:                             data-thumb-index={index}
+ 1018:                             type="button"
+ 1019:                             onClick={() => setActiveImage(index)}
+ 1020:                             onMouseEnter={() => setActiveImage(index)}
+ 1021:                             className={`relative h-[88px] min-w-[72px] shrink-0 overflow-hidden rounded-[14px] border bg-[#f7f7f7] p-1.5 transition-all duration-200 sm:h-[118px] sm:min-w-[90px] ${
+ 1022:                               activeGalleryIndex === index
+ 1023:                                 ? "border-[#111111] ring-2 ring-[#111111]"
+ 1024:                                 : "border-[#ebebeb] hover:border-[#b8c4d6]"
+ 1025:                             }`}
+ 1026:                           >
+ 1027:                             <img
+ 1028:                               src={toThumbImage(img)}
+ 1029:                               alt={`thumb-${index}`}
+ 1030:                               className="h-full w-full rounded-[10px] object-cover"
+ 1031:                             />
+ 1032:                           </button>
+ 1033:                         ))}
+ 1034:                       </div>
+ 1035: 
+ 1036:                       <button
+ 1037:                         type="button"
+ 1038:                         onClick={scrollThumbsRight}
+ 1039:                         className="shrink-0 text-[#9ca3af] transition hover:text-[#475569]"
+ 1040:                       >
+ 1041:                         <ChevronRight size={28} />
+ 1042:                       </button>
+ 1043:                     </div>
+ 1044:                   ) : null}
+ 1045: 
+ 1046:                   <button
+ 1047:                     type="button"
+ 1048:                     onClick={handleAddToEnquiry}
+ 1049:                     className="mt-5 h-[46px] w-full rounded-[12px] border border-[#374151] bg-white text-[14px] font-semibold text-[#0f172a] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#f8fdff] hover:shadow-md"
+ 1050:                   >
+ 1051:                     Add To Enquiry
+ 1052:                   </button>
+ 1053: 
+ 1054:                   <button
+ 1055:                     type="button"
+ 1056:                     onClick={handleAddToWishlist}
+ 1057:                     className="mt-3 h-[44px] w-full rounded-[12px] border border-[#d1d5db] bg-[#f8fafc] text-[14px] font-semibold text-[#374151] transition hover:bg-white"
+ 1058:                   >
+ 1059:                     Save To Wishlist
+ 1060:                   </button>
+ 1061:                 </div>
+ 1062:               </div>
+ 1063: 
+ 1064:               <div className="col-span-12 lg:col-span-7">
+ 1065:                 <div className="rounded-[18px] border border-[#e8edf3] bg-white p-4 shadow-[0_12px_40px_rgba(15,23,42,0.05)]">
+ 1066:                   <div className="mb-3 flex flex-wrap items-center gap-2">
+ 1067:                     <span className="inline-flex items-center gap-1 rounded-full bg-[#f3f4f6] px-3 py-1 text-[12px] font-semibold text-[#111111]">
+ 1068:                       <BadgeCheck size={14} />
+ 1069:                       Genuine Product
+ 1070:                     </span>
+ 1071:                     <span className="inline-flex items-center gap-1 rounded-full bg-[#f3f4f6] px-3 py-1 text-[12px] font-semibold text-[#111111]">
+ 1072:                       <ShieldCheck size={14} />
+ 1073:                       Secure Purchase
+ 1074:                     </span>
+ 1075:                   </div>
+ 1076: 
+ 1077:                   <h1 className="break-words text-[17px] font-semibold leading-[1.28] text-[#111827] md:text-[18px]">
+ 1078:                     {title}
+ 1079:                   </h1>
+ 1080: 
+ 1081:                   <div className="mt-1 text-[14px] font-semibold text-[#374151]">
+ 1082:                     {code}
+ 1083:                   </div>
+ 1084: 
+ 1085:                   <div className="mt-4 rounded-[14px] border border-[#dfe5ec] bg-[linear-gradient(180deg,#ffffff_0%,#fbfcfe_100%)] p-4">
+ 1086:                     <div className="space-y-3.5">
+ 1087:                       <SpecOptionControl
+ 1088:                         label="Ampere/Current Rating"
+ 1089:                         value={specs.currentRating}
+ 1090:                         iconSize={18}
+ 1091:                         onClick={handleOpenSpecifications}
+ 1092:                       />
+ 1093: 
+ 1094:                       <SpecOptionControl
+ 1095:                         label="No. Of Poles"
+ 1096:                         value={specs.noOfPoles}
+ 1097:                         iconSize={18}
+ 1098:                         onClick={handleOpenSpecifications}
+ 1099:                       />
+ 1100: 
+ 1101:                       <SpecOptionControl
+ 1102:                         label="Breaking Capacity Icu"
+ 1103:                         value={specs.breakingCapacity}
+ 1104:                         iconSize={18}
+ 1105:                         onClick={handleOpenSpecifications}
+ 1106:                       />
+ 1107: 
+ 1108:                       <SpecOptionControl
+ 1109:                         label="Current Setting Type"
+ 1110:                         value={specs.currentSettingType}
+ 1111:                         iconSize={18}
+ 1112:                         onClick={handleOpenSpecifications}
+ 1113:                       />
+ 1114:                     </div>
+ 1115: 
+ 1116:                     <button
+ 1117:                       type="button"
+ 1118:                       onClick={handleViewAllSpecifications}
+ 1119:                       className="mt-4 inline-flex h-[44px] items-center justify-center rounded-[10px] border border-[#d7dde5] px-4 text-[14px] font-semibold text-[#111111] transition hover:bg-[#fafafa]"
+ 1120:                     >
+ 1121:                       View All Specifications
+ 1122:                     </button>
+ 1123: 
+ 1124:                     <button
+ 1125:                       type="button"
+ 1126:                       onClick={handleToggleProductPdf}
+ 1127:                       className="mt-3 inline-flex h-[44px] items-center justify-center rounded-[10px] border border-[#d7dde5] px-4 text-[14px] font-semibold text-[#111111] transition hover:bg-[#fafafa]"
+ 1128:                     >
+ 1129:                       Product Documents
+ 1130:                     </button>
+ 1131:                   </div>
+ 1132:                 </div>
+ 1133:               </div>
+ 1134:             </div>
+ 1135:           </div>
+ 1136: 
+ 1137:           <div className="col-span-12 xl:col-span-5 2xl:col-span-4">
+ 1138:             <div className="rounded-[18px] border border-[#e8edf3] bg-[linear-gradient(180deg,#fbfbfc_0%,#f4f6f9_100%)] p-4 shadow-[0_12px_40px_rgba(15,23,42,0.06)]">
+ 1139:               <div className="text-[15px] font-semibold text-[#6b7280]">
+ 1140:                 {approxTax} Incl. of Taxes
+ 1141:               </div>
+ 1142: 
+ 1143:               <div className="mt-2.5 flex flex-wrap items-end gap-x-2 gap-y-1.5">
+ 1144:                 <span className="text-[22px] font-bold leading-none text-[#111111] lg:text-[24px]">
+ 1145:                   {price}
+ 1146:                 </span>
+ 1147:                 <span className="text-[14px] font-semibold text-[#1f2147]">
+ 1148:                   Each + GST {gstValue}
+ 1149:                 </span>
+ 1150:               </div>
+ 1151: 
+ 1152:               <div className="mt-3.5 flex items-center gap-2 text-[15px]">
+ 1153:                 {hasOldPrice ? (
+ 1154:                   <span className="font-semibold text-[#8b8b8b] line-through">
+ 1155:                     {oldPrice}
+ 1156:                   </span>
+ 1157:                 ) : null}
+ 1158:                 {hasOldPrice && discount ? <span className="text-[#8b8b8b]">|</span> : null}
+ 1159:                 {discount ? (
+ 1160:                   <span className="font-semibold text-[#111111]">
+ 1161:                     {discount} Off
+ 1162:                   </span>
+ 1163:                 ) : null}
+ 1164:                 {!hasOldPrice && !discount ? (
+ 1165:                   <span className="font-semibold text-[#6b7280]">Best available price</span>
+ 1166:                 ) : null}
+ 1167:               </div>
+ 1168: 
+ 1169:               <div className="mt-4.5 flex items-center gap-2.5 text-[15px] font-bold text-[#374151]">
+ 1170:                 <PackageCheck size={20} />
+ 1171:                 <span>{stock}</span>
+ 1172:               </div>
+ 1173: 
+ 1174:               <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+ 1175:                 <div className="rounded-[12px] border border-[#374151] bg-white p-3.5 shadow-sm">
+ 1176:                   <div className="flex items-start gap-2.5">
+ 1177:                     <Truck size={18} className="mt-1 text-[#374151]" />
+ 1178:                     <div>
+ 1179:                       <h4 className="text-[14px] font-semibold text-[#111827]">
+ 1180:                         Dispatch by Today
+ 1181:                       </h4>
+ 1182:                       <p className="mt-1.5 text-[13px] leading-[1.4] text-[#374151]">
+ 1183:                         {dispatchText}
+ 1184:                       </p>
+ 1185:                     </div>
+ 1186:                   </div>
+ 1187:                 </div>
+ 1188: 
+ 1189:                 <div className="rounded-[12px] border border-[#d1d5db] bg-white p-3.5 shadow-sm">
+ 1190:                   <div className="flex items-start gap-2.5">
+ 1191:                     <PackageCheck size={18} className="mt-1 text-[#64748b]" />
+ 1192:                     <div>
+ 1193:                       <h4 className="text-[14px] font-semibold text-[#111827]">
+ 1194:                         Delivery
+ 1195:                       </h4>
+ 1196:                       <p className="mt-1.5 text-[13px] leading-[1.4] text-[#374151]">
+ 1197:                         Click for Delivery Timeline
+ 1198:                       </p>
+ 1199:                     </div>
+ 1200:                   </div>
+ 1201:                 </div>
+ 1202:               </div>
+ 1203: 
+ 1204:               <div className="mt-4.5 flex flex-wrap items-center gap-3 text-[15px] font-semibold text-[#111827]">
+ 1205:                 <span>Mylavaram, 521228</span>
+ 1206:                 <button
+ 1207:                   type="button"
+ 1208:                   className="font-medium text-[#111111] underline"
+ 1209:                 >
+ 1210:                   Change
+ 1211:                 </button>
+ 1212:               </div>
+ 1213: 
+ 1214:               <div className="mt-5 flex flex-wrap items-center gap-3">
+ 1215:                 <span className="text-[15px] font-semibold text-[#111111]">
+ 1216:                   Quantity :
+ 1217:                 </span>
+ 1218: 
+ 1219:                 <button
+ 1220:                   type="button"
+ 1221:                   onClick={() => setQty((q) => Math.max(1, q - 1))}
+ 1222:                   className="flex h-9 w-9 items-center justify-center rounded-full bg-[#111111] text-white transition hover:bg-[#183d72]"
+ 1223:                 >
+ 1224:                   <Minus size={16} />
+ 1225:                 </button>
+ 1226: 
+ 1227:                 <div className="flex h-9 w-[66px] items-center justify-center rounded-[8px] border border-[#d1d5db] bg-white text-[16px] text-[#111827]">
+ 1228:                   {qty}
+ 1229:                 </div>
+ 1230: 
+ 1231:                 <button
+ 1232:                   type="button"
+ 1233:                   onClick={() => setQty((q) => q + 1)}
+ 1234:                   className="flex h-9 w-9 items-center justify-center rounded-full bg-[#111111] text-white transition hover:bg-[#183d72]"
+ 1235:                 >
+ 1236:                   <Plus size={16} />
+ 1237:                 </button>
+ 1238:               </div>
+ 1239: 
+ 1240:               <button
+ 1241:                 type="button"
+ 1242:                 onClick={handleAddToCart}
+ 1243:                 className="mt-5 h-[48px] w-full rounded-[12px] bg-[linear-gradient(135deg,#111111_0%,#183d72_100%)] text-[15px] font-semibold text-white shadow-[0_12px_24px_rgba(31,77,143,0.22)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_28px_rgba(31,77,143,0.26)]"
+ 1244:               >
+ 1245:                 Add to Cart
+ 1246:               </button>
+ 1247:             </div>
+ 1248:           </div>
+ 1249:         </div>
+ 1250: 
+ 1251:         {showSpecifications && (
+ 1252:           <div ref={specsRef} className="mt-10">
+ 1253:             <h2 className="text-[22px] font-bold text-[#111827]">
+ 1254:               About this product
+ 1255:             </h2>
+ 1256: 
+ 1257:             <div className="mt-5 overflow-hidden rounded-[18px] border border-[#e5e7eb] bg-white shadow-[0_10px_30px_rgba(15,23,42,0.05)]">
+ 1258:               <div className="border-b border-[#e5e7eb] bg-[#fafafa] px-5 py-4 text-[16px] font-semibold text-[#111827]">
+ 1259:                 More Information
+ 1260:               </div>
+ 1261: 
+ 1262:               <div className="overflow-x-auto">
+ 1263:                 <table className="w-full border-collapse">
+ 1264:                   <tbody>
+ 1265:                     {moreInfo.map(([label, value]) => (
+ 1266:                       <InfoRow key={label} label={label} value={value} />
+ 1267:                     ))}
+ 1268:                   </tbody>
+ 1269:                 </table>
+ 1270:               </div>
+ 1271:             </div>
+ 1272: 
+ 1273:             <div className="mt-10 overflow-hidden rounded-[18px] border border-[#e5e7eb] bg-white shadow-[0_10px_30px_rgba(15,23,42,0.05)]">
+ 1274:               <div className="flex flex-wrap border-b border-[#e5e7eb]">
+ 1275:                 <button
+ 1276:                   type="button"
+ 1277:                   onClick={() => setActiveTab("details")}
+ 1278:                   className={`border-r border-[#e5e7eb] px-6 py-4 text-[15px] font-medium ${
+ 1279:                     activeTab === "details"
+ 1280:                       ? "bg-white text-[#111827]"
+ 1281:                       : "bg-[#f8f8f8] text-[#64748b]"
+ 1282:                   }`}
+ 1283:                 >
+ 1284:                   Product Details
+ 1285:                 </button>
+ 1286:                 <button
+ 1287:                   type="button"
+ 1288:                   onClick={() => setActiveTab("features")}
+ 1289:                   className={`px-6 py-4 text-[15px] font-medium ${
+ 1290:                     activeTab === "features"
+ 1291:                       ? "bg-white text-[#111827]"
+ 1292:                       : "bg-[#f8f8f8] text-[#64748b]"
+ 1293:                   }`}
+ 1294:                 >
+ 1295:                   Key Features
+ 1296:                 </button>
+ 1297:               </div>
+ 1298: 
+ 1299:               {activeTab === "details" ? (
+ 1300:                 <div className="px-6 py-6">
+ 1301:                   <p className="text-[14px] leading-[1.8] text-[#374151]">
+ 1302:                     {detailIntro}
+ 1303:                   </p>
+ 1304:                 </div>
+ 1305:               ) : (
+ 1306:                 <div className="px-6 py-6">
+ 1307:                   <ul className="list-disc space-y-3 pl-5 text-[14px] text-[#374151]">
+ 1308:                     {visibleKeyFeatures.map((feature) => (
+ 1309:                       <li key={feature}>{feature}</li>
+ 1310:                     ))}
+ 1311:                   </ul>
+ 1312:                 </div>
+ 1313:               )}
+ 1314:             </div>
+ 1315:           </div>
+ 1316:         )}
+ 1317: 
+ 1318:         {showProductPdf ? (
+ 1319:           <div ref={pdfRef} className="mt-12">
+ 1320:             <div className="overflow-hidden rounded-[18px] border border-[#e5e7eb] bg-white shadow-[0_10px_30px_rgba(15,23,42,0.05)]">
+ 1321:               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e5e7eb] px-5 py-4">
+ 1322:                 <h2 className="text-[20px] font-bold text-[#111827] sm:text-[22px]">
+ 1323:                   Product Documents
+ 1324:                 </h2>
+ 1325: 
+ 1326:                 {productPdfUrl ? (
+ 1327:                   <a
+ 1328:                     href={productPdfUrl}
+ 1329:                     download={productPdfDownloadName}
+ 1330:                     target="_blank"
+ 1331:                     rel="noreferrer"
+ 1332:                     className="inline-flex h-[40px] items-center justify-center rounded-[10px] border border-[#111111] px-4 text-[14px] font-semibold text-[#111111] transition hover:bg-[#fafafa]"
+ 1333:                   >
+ 1334:                     Download PDF
+ 1335:                   </a>
+ 1336:                 ) : null}
+ 1337:               </div>
+ 1338: 
+ 1339:               {productPdfUrl ? (
+ 1340:                 <>
+ 1341:                   <iframe
+ 1342:                     id="product-pdf-panel"
+ 1343:                     title="product-pdf"
+ 1344:                     src={productPdfUrl}
+ 1345:                     className="h-[320px] w-full sm:h-[420px] lg:h-[500px]"
+ 1346:                   />
+ 1347:                   {productDocuments.length > 1 ? (
+ 1348:                     <div className="border-t border-[#e5e7eb] px-5 py-4">
+ 1349:                       <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#64748b]">
+ 1350:                         Available documents
+ 1351:                       </p>
+ 1352:                       <div className="mt-3 flex flex-wrap gap-2">
+ 1353:                         {productDocuments.map((document) => (
+ 1354:                           <a
+ 1355:                             key={`${document.label}-${document.url}`}
+ 1356:                             href={document.url}
+ 1357:                             target="_blank"
+ 1358:                             rel="noreferrer"
+ 1359:                             className="rounded-full border border-[#d7dde5] px-3 py-1.5 text-[13px] font-semibold text-[#111111] transition hover:bg-[#fafafa]"
+ 1360:                           >
+ 1361:                             {document.label}
+ 1362:                           </a>
+ 1363:                         ))}
+ 1364:                       </div>
+ 1365:                     </div>
+ 1366:                   ) : null}
+ 1367:                 </>
+ 1368:               ) : (
+ 1369:                 <div id="product-pdf-panel" className="px-6 py-10 text-[15px] text-[#64748b]">
+ 1370:                   Datasheet or manual links are not available for this product yet.
+ 1371:                 </div>
+ 1372:               )}
+ 1373:             </div>
+ 1374:           </div>
+ 1375:         ) : null}
+ 1376: 
+ 1377:         {relatedProducts.length > 0 && (
+ 1378:           <div className="mt-12">
+ 1379:             <h2 className="text-[22px] font-bold text-[#111827]">
+ 1380:               Regularly Bought Together
+ 1381:             </h2>
+ 1382: 
+ 1383:             <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-2 md:gap-5 xl:grid-cols-4">
+ 1384:               {relatedProducts.map((item, index) => (
+ 1385:                 <RelatedCard
+ 1386:                   key={`${item?.id || item?.sku || item?.title}-${index}`}
+ 1387:                   item={item}
+ 1388:                   onClick={() => handleRelatedProductClick(item)}
+ 1389:                 />
+ 1390:               ))}
+ 1391:             </div>
+ 1392:           </div>
+ 1393:         )}
+ 1394:         </div>
+ 1395:       </div>
+ 1396:     </section>
+ 1397:   );
+ 1398: }
+ 1399: 
+ 1400: 
+ 1401: 

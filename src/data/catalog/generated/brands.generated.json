@@ -1,0 +1,202 @@
+[
+  {
+    "id": "brand_siemens",
+    "name": "Siemens",
+    "slug": "siemens",
+    "logo": "",
+    "banner": "",
+    "description": "Siemens products",
+    "categoryIds": [
+      "cat_switchgear",
+      "cat_switches-and-sockets",
+      "cat_control-gear-and-signalling-devices"
+    ]
+  },
+  {
+    "id": "brand_schneider-electric",
+    "name": "Schneider Electric",
+    "slug": "schneider-electric",
+    "logo": "",
+    "banner": "",
+    "description": "Schneider Electric products",
+    "categoryIds": [
+      "cat_switchgear",
+      "cat_control-gear-and-signalling-devices",
+      "cat_switches-and-sockets"
+    ]
+  },
+  {
+    "id": "brand_lauritz-knudsen",
+    "name": "Lauritz Knudsen",
+    "slug": "lauritz-knudsen",
+    "logo": "",
+    "banner": "",
+    "description": "Lauritz Knudsen products",
+    "categoryIds": [
+      "cat_switchgear",
+      "cat_switches-and-sockets",
+      "cat_control-gear-and-signalling-devices"
+    ]
+  },
+  {
+    "id": "brand_electron",
+    "name": "Electron",
+    "slug": "electron",
+    "logo": "",
+    "banner": "",
+    "description": "Electron products",
+    "categoryIds": [
+      "cat_switchgear"
+    ]
+  },
+  {
+    "id": "brand_havells",
+    "name": "Havells",
+    "slug": "havells",
+    "logo": "",
+    "banner": "",
+    "description": "Havells products",
+    "categoryIds": [
+      "cat_switchgear",
+      "cat_switches-and-sockets"
+    ]
+  },
+  {
+    "id": "brand_legrand",
+    "name": "Legrand",
+    "slug": "legrand",
+    "logo": "",
+    "banner": "",
+    "description": "Legrand products",
+    "categoryIds": [
+      "cat_switchgear",
+      "cat_switches-and-sockets",
+      "cat_electrical-products",
+      "cat_control-gear-and-signalling-devices"
+    ]
+  },
+  {
+    "id": "brand_socomec",
+    "name": "Socomec",
+    "slug": "socomec",
+    "logo": "",
+    "banner": "",
+    "description": "Socomec products",
+    "categoryIds": [
+      "cat_switches-and-sockets"
+    ]
+  },
+  {
+    "id": "brand_hpl",
+    "name": "HPL",
+    "slug": "hpl",
+    "logo": "",
+    "banner": "",
+    "description": "HPL products",
+    "categoryIds": [
+      "cat_switches-and-sockets"
+    ]
+  },
+  {
+    "id": "brand_cands-electric",
+    "name": "C&S Electric",
+    "slug": "cands-electric",
+    "logo": "",
+    "banner": "",
+    "description": "C&S Electric products",
+    "categoryIds": [
+      "cat_switches-and-sockets"
+    ]
+  },
+  {
+    "id": "brand_eaton",
+    "name": "Eaton",
+    "slug": "eaton",
+    "logo": "",
+    "banner": "",
+    "description": "Eaton products",
+    "categoryIds": [
+      "cat_switchgear"
+    ]
+  },
+  {
+    "id": "brand_teknic",
+    "name": "Teknic",
+    "slug": "teknic",
+    "logo": "",
+    "banner": "",
+    "description": "Teknic products",
+    "categoryIds": [
+      "cat_control-gear-and-signalling-devices"
+    ]
+  },
+  {
+    "id": "brand_anchor-by-panasonic",
+    "name": "Anchor by Panasonic",
+    "slug": "anchor-by-panasonic",
+    "logo": "",
+    "banner": "",
+    "description": "Anchor by Panasonic products",
+    "categoryIds": [
+      "cat_switches-and-sockets",
+      "cat_switchgear"
+    ]
+  },
+  {
+    "id": "brand_gm-modular",
+    "name": "GM Modular",
+    "slug": "gm-modular",
+    "logo": "",
+    "banner": "",
+    "description": "GM Modular products",
+    "categoryIds": [
+      "cat_switches-and-sockets"
+    ]
+  },
+  {
+    "id": "brand_great-white",
+    "name": "Great White",
+    "slug": "great-white",
+    "logo": "",
+    "banner": "",
+    "description": "Great White products",
+    "categoryIds": [
+      "cat_switches-and-sockets"
+    ]
+  },
+  {
+    "id": "brand_hager",
+    "name": "Hager",
+    "slug": "hager",
+    "logo": "",
+    "banner": "",
+    "description": "Hager products",
+    "categoryIds": [
+      "cat_switches-and-sockets",
+      "cat_electrical-products"
+    ]
+  },
+  {
+    "id": "brand_norisys",
+    "name": "Norisys",
+    "slug": "norisys",
+    "logo": "",
+    "banner": "",
+    "description": "Norisys products",
+    "categoryIds": [
+      "cat_switches-and-sockets",
+      "cat_control-gear-and-signalling-devices"
+    ]
+  },
+  {
+    "id": "brand_goldmedal",
+    "name": "Goldmedal",
+    "slug": "goldmedal",
+    "logo": "",
+    "banner": "",
+    "description": "Goldmedal products",
+    "categoryIds": [
+      "cat_switches-and-sockets"
+    ]
+  }
+]

@@ -1,0 +1,290 @@
+[
+  {
+    "id": "subcat_switchgear_mccb",
+    "categoryId": "cat_switchgear",
+    "name": "MCCB",
+    "slug": "mccb",
+    "description": "MCCB products",
+    "image": "",
+    "sortOrder": 10
+  },
+  {
+    "id": "subcat_switchgear_mcb",
+    "categoryId": "cat_switchgear",
+    "name": "MCB",
+    "slug": "mcb",
+    "description": "MCB products",
+    "image": "",
+    "sortOrder": 20
+  },
+  {
+    "id": "subcat_switchgear_acb",
+    "categoryId": "cat_switchgear",
+    "name": "ACB",
+    "slug": "acb",
+    "description": "ACB products",
+    "image": "",
+    "sortOrder": 30
+  },
+  {
+    "id": "subcat_switchgear_changeover-switches",
+    "categoryId": "cat_switchgear",
+    "name": "Changeover Switches",
+    "slug": "changeover-switches",
+    "description": "Changeover Switches products",
+    "image": "",
+    "sortOrder": 40
+  },
+  {
+    "id": "subcat_switchgear_rccb",
+    "categoryId": "cat_switchgear",
+    "name": "RCCB",
+    "slug": "rccb",
+    "description": "RCCB products",
+    "image": "",
+    "sortOrder": 50
+  },
+  {
+    "id": "subcat_switchgear_rcbo",
+    "categoryId": "cat_switchgear",
+    "name": "RCBO",
+    "slug": "rcbo",
+    "description": "RCBO products",
+    "image": "",
+    "sortOrder": 60
+  },
+  {
+    "id": "subcat_switches-and-sockets_switches",
+    "categoryId": "cat_switches-and-sockets",
+    "name": "Switches",
+    "slug": "switches",
+    "description": "Switches products",
+    "image": "",
+    "sortOrder": 70
+  },
+  {
+    "id": "subcat_control-gear-and-signalling-devices_selector-switches",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "name": "Selector Switches",
+    "slug": "selector-switches",
+    "description": "Selector Switches products",
+    "image": "",
+    "sortOrder": 80
+  },
+  {
+    "id": "subcat_switchgear_surge-protection-devices",
+    "categoryId": "cat_switchgear",
+    "name": "Surge Protection Devices",
+    "slug": "surge-protection-devices",
+    "description": "Surge Protection Devices products",
+    "image": "",
+    "sortOrder": 90
+  },
+  {
+    "id": "subcat_switchgear_hrc-fuse",
+    "categoryId": "cat_switchgear",
+    "name": "HRC Fuse",
+    "slug": "hrc-fuse",
+    "description": "HRC Fuse products",
+    "image": "",
+    "sortOrder": 100
+  },
+  {
+    "id": "subcat_control-gear-and-signalling-devices_terminal-blocks",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "name": "Terminal Blocks",
+    "slug": "terminal-blocks",
+    "description": "Terminal Blocks products",
+    "image": "",
+    "sortOrder": 110
+  },
+  {
+    "id": "subcat_control-gear-and-signalling-devices_overload-relays",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "name": "Overload Relays",
+    "slug": "overload-relays",
+    "description": "Overload Relays products",
+    "image": "",
+    "sortOrder": 120
+  },
+  {
+    "id": "subcat_switchgear_mpcb",
+    "categoryId": "cat_switchgear",
+    "name": "MPCB",
+    "slug": "mpcb",
+    "description": "MPCB products",
+    "image": "",
+    "sortOrder": 130
+  },
+  {
+    "id": "subcat_control-gear-and-signalling-devices_push-buttons",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "name": "Push Buttons",
+    "slug": "push-buttons",
+    "description": "Push Buttons products",
+    "image": "",
+    "sortOrder": 140
+  },
+  {
+    "id": "subcat_control-gear-and-signalling-devices_indicating-lamps",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "name": "Indicating Lamps",
+    "slug": "indicating-lamps",
+    "description": "Indicating Lamps products",
+    "image": "",
+    "sortOrder": 150
+  },
+  {
+    "id": "subcat_switches-and-sockets_sockets",
+    "categoryId": "cat_switches-and-sockets",
+    "name": "Sockets",
+    "slug": "sockets",
+    "description": "Sockets products",
+    "image": "",
+    "sortOrder": 160
+  },
+  {
+    "id": "subcat_control-gear-and-signalling-devices_relays-and-timers",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "name": "Relays & Timers",
+    "slug": "relays-and-timers",
+    "description": "Relays & Timers products",
+    "image": "",
+    "sortOrder": 170
+  },
+  {
+    "id": "subcat_control-gear-and-signalling-devices_motor-starters",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "name": "Motor Starters",
+    "slug": "motor-starters",
+    "description": "Motor Starters products",
+    "image": "",
+    "sortOrder": 180
+  },
+  {
+    "id": "subcat_control-gear-and-signalling-devices_soft-starters",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "name": "Soft Starters",
+    "slug": "soft-starters",
+    "description": "Soft Starters products",
+    "image": "",
+    "sortOrder": 190
+  },
+  {
+    "id": "subcat_control-gear-and-signalling-devices_power-contactors",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "name": "Power Contactors",
+    "slug": "power-contactors",
+    "description": "Power Contactors products",
+    "image": "",
+    "sortOrder": 200
+  },
+  {
+    "id": "subcat_control-gear-and-signalling-devices_accessories",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "name": "Accessories",
+    "slug": "accessories",
+    "description": "Accessories products",
+    "image": "",
+    "sortOrder": 210
+  },
+  {
+    "id": "subcat_switches-and-sockets_fan-regulators",
+    "categoryId": "cat_switches-and-sockets",
+    "name": "Fan Regulators",
+    "slug": "fan-regulators",
+    "description": "Fan Regulators products",
+    "image": "",
+    "sortOrder": 220
+  },
+  {
+    "id": "subcat_switches-and-sockets_dimmers",
+    "categoryId": "cat_switches-and-sockets",
+    "name": "Dimmers",
+    "slug": "dimmers",
+    "description": "Dimmers products",
+    "image": "",
+    "sortOrder": 230
+  },
+  {
+    "id": "subcat_switches-and-sockets_cover-plates",
+    "categoryId": "cat_switches-and-sockets",
+    "name": "Cover Plates",
+    "slug": "cover-plates",
+    "description": "Cover Plates products",
+    "image": "",
+    "sortOrder": 240
+  },
+  {
+    "id": "subcat_switches-and-sockets_mounting-boxes",
+    "categoryId": "cat_switches-and-sockets",
+    "name": "Mounting Boxes",
+    "slug": "mounting-boxes",
+    "description": "Mounting Boxes products",
+    "image": "",
+    "sortOrder": 250
+  },
+  {
+    "id": "subcat_switches-and-sockets_communication-outlets",
+    "categoryId": "cat_switches-and-sockets",
+    "name": "Communication Outlets",
+    "slug": "communication-outlets",
+    "description": "Communication Outlets products",
+    "image": "",
+    "sortOrder": 260
+  },
+  {
+    "id": "subcat_switches-and-sockets_foot-lights",
+    "categoryId": "cat_switches-and-sockets",
+    "name": "Foot Lights",
+    "slug": "foot-lights",
+    "description": "Foot Lights products",
+    "image": "",
+    "sortOrder": 270
+  },
+  {
+    "id": "subcat_switches-and-sockets_doorbells",
+    "categoryId": "cat_switches-and-sockets",
+    "name": "Doorbells",
+    "slug": "doorbells",
+    "description": "Doorbells products",
+    "image": "",
+    "sortOrder": 280
+  },
+  {
+    "id": "subcat_switches-and-sockets_usb-chargers",
+    "categoryId": "cat_switches-and-sockets",
+    "name": "USB Chargers",
+    "slug": "usb-chargers",
+    "description": "USB Chargers products",
+    "image": "",
+    "sortOrder": 290
+  },
+  {
+    "id": "subcat_electrical-products_products",
+    "categoryId": "cat_electrical-products",
+    "name": "Products",
+    "slug": "products",
+    "description": "Products products",
+    "image": "",
+    "sortOrder": 300
+  },
+  {
+    "id": "subcat_switches-and-sockets_hospitality-panels",
+    "categoryId": "cat_switches-and-sockets",
+    "name": "Hospitality Panels",
+    "slug": "hospitality-panels",
+    "description": "Hospitality Panels products",
+    "image": "",
+    "sortOrder": 310
+  },
+  {
+    "id": "subcat_switches-and-sockets_pop-up-boxes",
+    "categoryId": "cat_switches-and-sockets",
+    "name": "Pop Up Boxes",
+    "slug": "pop-up-boxes",
+    "description": "Pop Up Boxes products",
+    "image": "",
+    "sortOrder": 320
+  }
+]

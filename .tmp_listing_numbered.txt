@@ -1,0 +1,1753 @@
+    1: import { useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
+    2: import {
+    3:   ArrowUpDown,
+    4:   ChevronRight,
+    5:   ChevronDown,
+    6:   ChevronLeft,
+    7:   Heart,
+    8:   LayoutGrid,
+    9:   PackageCheck,
+   10:   Truck,
+   11:   FileText,
+   12:   SlidersHorizontal,
+   13:   Star,
+   14:   X,
+   15: } from "lucide-react";
+   16: import { useMemo, useState, useEffect } from "react";
+   17: import {
+   18:   getAllCatalogCategoryProducts,
+   19:   getCatalogCategoryProducts,
+   20:   getProductsForType,
+   21: } from "../data/catalog/catalogIndex";
+   22: import {
+   23:   addCartItem,
+   24:   addEnquiryItem,
+   25:   addWishlistItem,
+   26:   slugify,
+   27: } from "../data/appCore";
+   28: import { normalizePromoText } from "../components/productCardUtils";
+   29: 
+   30: const unslugify = (value = "") =>
+   31:   value
+   32:     .replace(/-/g, " ")
+   33:     .replace(/\band\b/g, "&")
+   34:     .replace(/\b\w/g, (s) => s.toUpperCase());
+   35: 
+   36: function formatPrice(value) {
+   37:   if (!value) return "Price on request";
+   38:   const text = String(value).trim();
+   39:   if (text.toLowerCase().includes("price on request")) return "Price on request";
+   40:   return text.startsWith("₹") ? text : `₹${text}`;
+   41: }
+   42: 
+   43: function parsePrice(value) {
+   44:   if (!value) return Number.POSITIVE_INFINITY;
+   45: 
+   46:   const numericValue = Number(String(value).replace(/[^\d.]/g, ""));
+   47:   return Number.isFinite(numericValue) && numericValue > 0
+   48:     ? numericValue
+   49:     : Number.POSITIVE_INFINITY;
+   50: }
+   51: 
+   52: function pickFirst(item, keys) {
+   53:   for (const key of keys) {
+   54:     const value = item?.[key];
+   55:     if (value !== undefined && value !== null && String(value).trim() !== "") {
+   56:       return String(value).trim();
+   57:     }
+   58:   }
+   59:   return "";
+   60: }
+   61: 
+   62: function pickSpec(item, keys) {
+   63:   return pickFirst(item?.specifications?.fixed || {}, keys) || pickFirst(item, keys);
+   64: }
+   65: 
+   66: function getUniqueOptions(items, getValue) {
+   67:   const counts = new Map();
+   68: 
+   69:   items.forEach((item) => {
+   70:     const value = getValue(item);
+   71:     if (!value) return;
+   72: 
+   73:     const key = String(value).trim();
+   74:     if (!key) return;
+   75: 
+   76:     counts.set(key, (counts.get(key) || 0) + 1);
+   77:   });
+   78: 
+   79:   return Array.from(counts.entries()).map(([label, count]) => ({
+   80:     label,
+   81:     count,
+   82:   }));
+   83: }
+   84: 
+   85: function getModelValue(item) {
+   86:   return pickFirst(item, [
+   87:     "referenceNo",
+   88:     "referenceNO",
+   89:     "code",
+   90:     "model",
+   91:     "modelName",
+   92:     "title",
+   93:   ]);
+   94: }
+   95: 
+   96: function getMotorRatingValue(item) {
+   97:   return pickSpec(item, [
+   98:     "motorRating",
+   99:     "motorrating",
+  100:     "motor_output",
+  101:     "motorOutput",
+  102:     "powerRating",
+  103:     "powerrating",
+  104:     "kw",
+  105:     "kW",
+  106:     "kwRating",
+  107:     "kWRating",
+  108:     "hp",
+  109:     "hpRating",
+  110:   ]);
+  111: }
+  112: 
+  113: function getPhaseValue(item) {
+  114:   return pickSpec(item, [
+  115:     "noOfPhase",
+  116:     "noofphase",
+  117:     "phase",
+  118:     "phases",
+  119:     "noOfPhases",
+  120:   ]);
+  121: }
+  122: 
+  123: function getInputVoltageValue(item) {
+  124:   return pickSpec(item, [
+  125:     "inputVoltage",
+  126:     "inputvoltage",
+  127:     "voltage",
+  128:     "ratedVoltage",
+  129:     "supplyVoltage",
+  130:   ]);
+  131: }
+  132: 
+  133: function getCurrentRatingValue(item) {
+  134:   return pickSpec(item, [
+  135:     "currentRating",
+  136:     "currentrating",
+  137:     "ampereRating",
+  138:     "ampererating",
+  139:     "ratedCurrent",
+  140:     "current",
+  141:   ]);
+  142: }
+  143: 
+  144: function getBreakingCapacityValue(item) {
+  145:   return pickSpec(item, [
+  146:     "breakingCapacity",
+  147:     "breakingcapacity",
+  148:     "breakingCapacityIcu",
+  149:     "icu",
+  150:   ]);
+  151: }
+  152: 
+  153: function getPolesValue(item) {
+  154:   return pickSpec(item, [
+  155:     "noOfPoles",
+  156:     "noofpoles",
+  157:     "pole",
+  158:     "poles",
+  159:   ]);
+  160: }
+  161: 
+  162: function getProtectionTypeValue(item) {
+  163:   return pickSpec(item, [
+  164:     "currentSettingType",
+  165:     "currentsettingtype",
+  166:     "protectionType",
+  167:     "protectiontype",
+  168:     "tripType",
+  169:     "trippingType",
+  170:   ]);
+  171: }
+  172: 
+  173: function getColorValue(item) {
+  174:   return pickSpec(item, ["color", "colour"]);
+  175: }
+  176: 
+  177: function getSubcategoryValue(item) {
+  178:   return pickFirst(item, ["subcategoryName", "subcategory", "subCategory"]);
+  179: }
+  180: 
+  181: function getProductFamilyValue(item) {
+  182:   return pickFirst(item, ["productFamilyName", "parentProduct", "familyName"]);
+  183: }
+  184: 
+  185: function getRatingValue(item) {
+  186:   return pickFirst(item, ["rating", "ratings", "reviewScore", "stars"]);
+  187: }
+  188: 
+  189: function getRatingCountValue(item) {
+  190:   return pickFirst(item, ["ratingCount", "ratingsCount", "reviewCount", "reviews"]);
+  191: }
+  192: 
+  193: function getMobileDiscountLabel(item) {
+  194:   if (item.discount) return normalizePromoText(item.discount);
+  195:   return "";
+  196: }
+  197: 
+  198: function ProductImageFallback() {
+  199:   return (
+  200:     <div className="flex h-full w-full items-center justify-center rounded-[12px] border border-dashed border-[#d1d5db] bg-white px-3 text-center text-[12px] font-semibold text-[#94a3b8]">
+  201:       No Image
+  202:     </div>
+  203:   );
+  204: }
+  205: 
+  206: function compareTextValues(left, right) {
+  207:   if (!left && !right) return 0;
+  208:   if (!left) return 1;
+  209:   if (!right) return -1;
+  210:   return left.localeCompare(right, undefined, { sensitivity: "base" });
+  211: }
+  212: 
+  213: function getPopularityRank(item) {
+  214:   const badge = String(item?.badge || "").trim().toLowerCase();
+  215: 
+  216:   if (badge === "best seller") return 0;
+  217:   if (badge === "popular") return 1;
+  218:   if (badge) return 2;
+  219:   return 3;
+  220: }
+  221: 
+  222: function sortProducts(items, sortBy, sortOrder, fallbackBrandName = "") {
+  223:   const decoratedItems = items.map((item, index) => ({
+  224:     item,
+  225:     index: item.originalIndex ?? index,
+  226:   }));
+  227: 
+  228:   const sortedItems = [...decoratedItems].sort((left, right) => {
+  229:     const direction = sortOrder === "desc" ? -1 : 1;
+  230: 
+  231:     if (sortBy === "position") {
+  232:       return (left.index - right.index) * direction;
+  233:     }
+  234: 
+  235:     if (sortBy === "price") {
+  236:       const priceDifference = parsePrice(left.item.price) - parsePrice(right.item.price);
+  237:       return priceDifference ? priceDifference * direction : left.index - right.index;
+  238:     }
+  239: 
+  240:     if (sortBy === "brand") {
+  241:       const brandComparison = compareTextValues(
+  242:         left.item.brandName || fallbackBrandName,
+  243:         right.item.brandName || fallbackBrandName
+  244:       );
+  245:       return brandComparison ? brandComparison * direction : left.index - right.index;
+  246:     }
+  247: 
+  248:     if (sortBy === "color") {
+  249:       const colorComparison = compareTextValues(
+  250:         left.item.color,
+  251:         right.item.color
+  252:       );
+  253:       return colorComparison ? colorComparison * direction : left.index - right.index;
+  254:     }
+  255: 
+  256:     if (sortBy === "popularity") {
+  257:       const popularityDifference =
+  258:         getPopularityRank(left.item) - getPopularityRank(right.item);
+  259:       return popularityDifference
+  260:         ? popularityDifference * direction
+  261:         : left.index - right.index;
+  262:     }
+  263: 
+  264:     return (left.index - right.index) * direction;
+  265:   });
+  266: 
+  267:   return sortedItems.map(({ item }) => item);
+  268: }
+  269: 
+  270: const SORT_OPTIONS = [
+  271:   { value: "position", label: "Position" },
+  272:   { value: "price", label: "Price" },
+  273:   { value: "brand", label: "Brand" },
+  274:   { value: "color", label: "Color" },
+  275:   { value: "popularity", label: "Popularity" },
+  276: ];
+  277: 
+  278: const SORT_ORDER_OPTIONS = [
+  279:   { value: "asc", label: "Ascending" },
+  280:   { value: "desc", label: "Descending" },
+  281: ];
+  282: 
+  283: const PRODUCTS_PER_PAGE = 10;
+  284: 
+  285: function findMatchingProduct(items, value) {
+  286:   if (!value) return null;
+  287: 
+  288:   const normalizedValue = slugify(value);
+  289: 
+  290:   return (
+  291:     items.find((item) => slugify(item?.title || "") === normalizedValue) || null
+  292:   );
+  293: }
+  294: 
+  295: function findMatchingBrand(product, value) {
+  296:   if (!product?.brands?.length || !value) return null;
+  297: 
+  298:   const aliases = {
+  299:     "schneider-electric": ["schneider"],
+  300:     lapp: ["lapp"],
+  301:   };
+  302: 
+  303:   const normalizedValue = slugify(value);
+  304:   const allowedValues = [normalizedValue, ...(aliases[normalizedValue] || [])];
+  305: 
+  306:   return (
+  307:     product.brands.find((brand) => allowedValues.includes(slugify(brand?.name || ""))) ||
+  308:     null
+  309:   );
+  310: }
+  311: 
+  312: function toListingProducts(product, brand) {
+  313:   const related = Array.isArray(brand?.relatedProducts) ? brand.relatedProducts : [];
+  314: 
+  315:   if (related.length) {
+  316:     return related.map((item, index) => ({
+  317:       id: `${slugify(item.title || "item")}-${index}`,
+  318:       title: item.title || product?.title || "Product",
+  319:       code: getModelValue(item) || "—",
+  320:       image: item.image || brand?.image || "",
+  321:       discount: item.discount || "",
+  322:       taxPrice: item.taxPrice || item.price || "Price on request",
+  323:       price: item.price || "Price on request",
+  324:       gst: item.gst || "As applicable",
+  325:       oldPrice: item.oldPrice || "",
+  326:       off: item.save || item.discount || "",
+  327:       stock: item.stock || "In Stock",
+  328:       stockColor:
+  329:         (item.stock || "").toLowerCase().includes("out")
+  330:           ? "text-[#111111]"
+  331:           : "text-[#374151]",
+  332:       dispatch:
+  333:         item.dispatch ||
+  334:         "Dispatch by Today From Yeshwanthpur Warehouse, Bangalore",
+  335:       dispatchColor:
+  336:         (item.stock || "").toLowerCase().includes("out")
+  337:           ? "text-[#0f766e]"
+  338:           : "text-[#334155]",
+  339:       selectors: [
+  340:         getMotorRatingValue(item)
+  341:           ? `Motor Rating | ${getMotorRatingValue(item)}`
+  342:           : null,
+  343:         getPhaseValue(item)
+  344:           ? `No. Of Phase | ${getPhaseValue(item)}`
+  345:           : null,
+  346:         getInputVoltageValue(item)
+  347:           ? `Input Voltage | ${getInputVoltageValue(item)}`
+  348:           : null,
+  349:         getCurrentRatingValue(item)
+  350:           ? `Ampere/Current Rating | ${getCurrentRatingValue(item)}`
+  351:           : null,
+  352:         getPolesValue(item)
+  353:           ? `No. Of Poles | ${getPolesValue(item)}`
+  354:           : null,
+  355:         getBreakingCapacityValue(item)
+  356:           ? `Breaking Capacity Icu | ${getBreakingCapacityValue(item)}`
+  357:           : null,
+  358:         getProtectionTypeValue(item)
+  359:           ? `Protection Type | ${getProtectionTypeValue(item)}`
+  360:           : null,
+  361:       ].filter(Boolean),
+  362:       referenceNo: getModelValue(item) || "—",
+  363:       gallery: item.gallery || item.images || [],
+  364:       images: item.images || item.gallery || [],
+  365:       documents: Array.isArray(item.documents) ? item.documents : [],
+  366:       pdfUrl:
+  367:         item.pdfUrl ||
+  368:         item.pdf ||
+  369:         item.datasheetUrl ||
+  370:         item.datasheet ||
+  371:         (Array.isArray(item.documents)
+  372:           ? item.documents.find((document) => document?.url)?.url
+  373:           : "") ||
+  374:         "",
+  375:       currentRating: getCurrentRatingValue(item),
+  376:       noOfPoles: getPolesValue(item),
+  377:       breakingCapacity: getBreakingCapacityValue(item),
+  378:       currentSettingType: getProtectionTypeValue(item),
+  379:       motorRating: getMotorRatingValue(item),
+  380:       noOfPhase: getPhaseValue(item),
+  381:       inputVoltage: getInputVoltageValue(item),
+  382:       rating: getRatingValue(item),
+  383:       ratingCount: getRatingCountValue(item),
+  384:       color: getColorValue(item),
+  385:       specifications: {
+  386:         fixed: {
+  387:           currentRating: getCurrentRatingValue(item),
+  388:           noOfPoles: getPolesValue(item),
+  389:           breakingCapacity: getBreakingCapacityValue(item),
+  390:           currentSettingType: getProtectionTypeValue(item),
+  391:           motorRating: getMotorRatingValue(item),
+  392:           noOfPhase: getPhaseValue(item),
+  393:           inputVoltage: getInputVoltageValue(item),
+  394:           color: getColorValue(item),
+  395:         },
+  396:         attributes: item.specifications?.attributes || {},
+  397:       },
+  398:       save: item.save || "",
+  399:       badge: item.badge || "",
+  400:       relatedProducts: related,
+  401:     }));
+  402:   }
+  403: 
+  404:   return [
+  405:     {
+  406:       id: slugify(product?.title || "product"),
+  407:       title: product?.title || "Product",
+  408:       code: brand?.name || "—",
+  409:       image: brand?.image || "",
+  410:       discount: product?.discount || "",
+  411:       taxPrice: "Price on request",
+  412:       price: "Price on request",
+  413:       gst: "As applicable",
+  414:       oldPrice: "",
+  415:       off: "",
+  416:       stock: "In Stock",
+  417:       stockColor: "text-[#374151]",
+  418:       dispatch: "Dispatch by Today From Yeshwanthpur Warehouse, Bangalore",
+  419:       dispatchColor: "text-[#334155]",
+  420:       selectors: [
+  421:         brand?.name ? `Brand | ${brand.name}` : null,
+  422:         product?.title ? `Product | ${product.title}` : null,
+  423:       ].filter(Boolean),
+  424:       referenceNo: brand?.name || "—",
+  425:       gallery: [],
+  426:       images: [],
+  427:       documents: [],
+  428:       pdfUrl: "",
+  429:       currentRating: "",
+  430:       noOfPoles: "",
+  431:       breakingCapacity: "",
+  432:       currentSettingType: "",
+  433:       motorRating: "",
+  434:       noOfPhase: "",
+  435:       inputVoltage: "",
+  436:       rating: getRatingValue(product),
+  437:       ratingCount: getRatingCountValue(product),
+  438:       color: getColorValue(product),
+  439:       specifications: {
+  440:         fixed: {
+  441:           currentRating: "",
+  442:           noOfPoles: "",
+  443:           breakingCapacity: "",
+  444:           currentSettingType: "",
+  445:           motorRating: "",
+  446:           noOfPhase: "",
+  447:           inputVoltage: "",
+  448:           color: getColorValue(product),
+  449:         },
+  450:         attributes: product?.specifications?.attributes || {},
+  451:       },
+  452:       save: "",
+  453:       badge: "",
+  454:       relatedProducts: [],
+  455:     },
+  456:   ];
+  457: }
+  458: 
+  459: function buildProductTypeListing(entries = []) {
+  460:   return entries.flatMap(({ categoryName, product, brand }, entryIndex) =>
+  461:     toListingProducts(product, brand).map((item, itemIndex) => ({
+  462:       ...item,
+  463:       id: `${slugify(categoryName || "category")}-${slugify(product?.title || "product")}-${slugify(
+  464:         brand?.name || "brand"
+  465:       )}-${slugify(item.title || item.code || "item")}-${entryIndex}-${itemIndex}`,
+  466:       categoryName,
+  467:       brandName: brand?.name || "Brand",
+  468:       parentProduct: product?.title || "",
+  469:       subcategoryName: item.subcategoryName || product?.subcategoryName || "",
+  470:       productFamilyName:
+  471:         item.productFamilyName || product?.productFamilyName || product?.title || "",
+  472:       categorySlug: slugify(categoryName),
+  473:     }))
+  474:   );
+  475: }
+  476: 
+  477: function buildListingProductsForProduct(
+  478:   product,
+  479:   {
+  480:     selectedBrand = null,
+  481:     includeAllBrands = false,
+  482:     categoryName = "",
+  483:   } = {}
+  484: ) {
+  485:   if (!product) return [];
+  486: 
+  487:   const allBrands = Array.isArray(product?.brands) ? product.brands : [];
+  488:   const brandsToUse =
+  489:     includeAllBrands && !selectedBrand
+  490:       ? allBrands
+  491:       : [selectedBrand || allBrands[0]].filter(Boolean);
+  492: 
+  493:   return brandsToUse.flatMap((brand, brandIndex) =>
+  494:     toListingProducts(product, brand).map((item, index) => ({
+  495:       ...item,
+  496:       id: `${slugify(categoryName || "category")}-${slugify(product?.title || "product")}-${slugify(
+  497:         brand?.name || `brand-${brandIndex}`
+  498:       )}-${slugify(item.title || item.code || "item")}-${index}`,
+  499:       categoryName: item.categoryName || categoryName,
+  500:       brandName: item.brandName || brand?.name || "Brand",
+  501:       parentProduct: item.parentProduct || product?.title || "",
+  502:       subcategoryName: item.subcategoryName || product?.subcategoryName || "",
+  503:       productFamilyName:
+  504:         item.productFamilyName || product?.productFamilyName || product?.title || "",
+  505:       categorySlug: item.categorySlug || slugify(categoryName || ""),
+  506:     }))
+  507:   );
+  508: }
+  509: 
+  510: function buildListingProductsForCategory(products = [], categoryName = "") {
+  511:   return products.flatMap((product) =>
+  512:     buildListingProductsForProduct(product, {
+  513:       includeAllBrands: true,
+  514:       categoryName,
+  515:     })
+  516:   );
+  517: }
+  518: 
+  519: function buildFilterSection(title, options = []) {
+  520:   const filteredOptions = options.filter((option) => option.label);
+  521:   return filteredOptions.length ? { title, options: filteredOptions } : null;
+  522: }
+  523: 
+  524: function buildVisibleFilterSections(items = [], fallbackCategory = "") {
+  525:   if (!items.length) return [];
+  526: 
+  527:   return [
+  528:     buildFilterSection(
+  529:       "Category",
+  530:       getUniqueOptions(items, (item) => item.categoryName || fallbackCategory)
+  531:     ),
+  532:     buildFilterSection(
+  533:       "Subcategory",
+  534:       getUniqueOptions(items, (item) => getSubcategoryValue(item))
+  535:     ),
+  536:     buildFilterSection(
+  537:       "Product Family",
+  538:       getUniqueOptions(items, (item) => getProductFamilyValue(item))
+  539:     ),
+  540:     buildFilterSection(
+  541:       "Product",
+  542:       getUniqueOptions(items, (item) => item.parentProduct || item.title)
+  543:     ),
+  544:     buildFilterSection("Brand", getUniqueOptions(items, (item) => item.brandName)),
+  545:     buildFilterSection("Model", getUniqueOptions(items, (item) => item.code || item.title)),
+  546:     buildFilterSection("Color", getUniqueOptions(items, (item) => item.color)),
+  547:     buildFilterSection("Rating", getUniqueOptions(items, (item) => item.rating)),
+  548:     buildFilterSection("Availability", getUniqueOptions(items, (item) => item.stock)),
+  549:     buildFilterSection(
+  550:       "Motor Rating",
+  551:       getUniqueOptions(items, (item) => item.motorRating)
+  552:     ),
+  553:     buildFilterSection(
+  554:       "No. Of Phase",
+  555:       getUniqueOptions(items, (item) => item.noOfPhase)
+  556:     ),
+  557:     buildFilterSection(
+  558:       "Input Voltage",
+  559:       getUniqueOptions(items, (item) => item.inputVoltage)
+  560:     ),
+  561:     buildFilterSection(
+  562:       "Ampere/Current Rating",
+  563:       getUniqueOptions(items, (item) => item.currentRating)
+  564:     ),
+  565:     buildFilterSection(
+  566:       "Breaking Capacity Icu",
+  567:       getUniqueOptions(items, (item) => item.breakingCapacity)
+  568:     ),
+  569:     buildFilterSection(
+  570:       "No. Of Poles",
+  571:       getUniqueOptions(items, (item) => item.noOfPoles)
+  572:     ),
+  573:     buildFilterSection(
+  574:       "Protection Type",
+  575:       getUniqueOptions(items, (item) => item.currentSettingType)
+  576:     ),
+  577:   ].filter(Boolean);
+  578: }
+  579: 
+  580: function doesItemMatchFilter(sectionTitle, item, optionLabel, fallbackCategory = "") {
+  581:   const valueBySection = {
+  582:     Category: item.categoryName || fallbackCategory,
+  583:     Subcategory: getSubcategoryValue(item),
+  584:     "Product Family": getProductFamilyValue(item),
+  585:     Product: item.parentProduct || item.title,
+  586:     Brand: item.brandName,
+  587:     Model: item.code || item.title,
+  588:     Color: item.color,
+  589:     Rating: item.rating,
+  590:     Availability: item.stock,
+  591:     "Motor Rating": item.motorRating,
+  592:     "No. Of Phase": item.noOfPhase,
+  593:     "Input Voltage": item.inputVoltage,
+  594:     "Ampere/Current Rating": item.currentRating,
+  595:     "Breaking Capacity Icu": item.breakingCapacity,
+  596:     "No. Of Poles": item.noOfPoles,
+  597:     "Protection Type": item.currentSettingType,
+  598:   };
+  599: 
+  600:   return String(valueBySection[sectionTitle] || "") === optionLabel;
+  601: }
+  602: 
+  603: function ProductRow({
+  604:   item,
+  605:   categorySlug,
+  606:   parentProduct,
+  607:   brandName,
+  608:   onAddToCart,
+  609:   onAddToEnquiry,
+  610:   onAddToWishlist,
+  611: }) {
+  612:   const navigate = useNavigate();
+  613: 
+  614:   const handleRedirect = () => {
+  615:     navigate(`/slider-inner/${categorySlug || "products"}/${slugify(item.title || item.code || "product")}`, {
+  616:       state: {
+  617:         product: item,
+  618:         parentProduct,
+  619:         brandName,
+  620:       },
+  621:     });
+  622:   };
+  623: 
+  624:   const ratingText = item.rating ? String(item.rating) : "";
+  625:   const ratingCount = item.ratingCount ? String(item.ratingCount) : "";
+  626:   const mobileDiscountLabel = getMobileDiscountLabel(item);
+  627:   const title = item.title || item.code || "Product";
+  628:   const selectors = Array.isArray(item.selectors) ? item.selectors : [];
+  629: 
+  630:   return (
+  631:     <>
+  632:       <article
+  633:         onClick={handleRedirect}
+  634:         className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-[18px] border border-[#ece7de] bg-white shadow-[0_10px_24px_rgba(15,23,42,0.06)] transition hover:-translate-y-0.5 md:hidden"
+  635:       >
+  636:         <div className="relative overflow-hidden bg-[#f7f1e8]">
+  637:           {mobileDiscountLabel ? (
+  638:             <div className="absolute left-2.5 top-2.5 z-10 rounded-full bg-[#111111] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-white">
+  639:               {mobileDiscountLabel}
+  640:             </div>
+  641:           ) : null}
+  642: 
+  643:           <button
+  644:             type="button"
+  645:             aria-label="Save to wishlist"
+  646:             onClick={(e) => {
+  647:               e.preventDefault();
+  648:               e.stopPropagation();
+  649:               onAddToWishlist(item);
+  650:             }}
+  651:             className="absolute right-2.5 top-2.5 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#e5ded1] bg-white/95 text-[#6b7280] shadow-sm transition hover:text-[#111111]"
+  652:           >
+  653:             <Heart size={15} />
+  654:           </button>
+  655: 
+  656:           <div className="flex aspect-[0.82] items-center justify-center px-3 py-4">
+  657:             {item.image ? (
+  658:               <img
+  659:                 src={item.image}
+  660:                 alt={title}
+  661:                 className="h-full w-full object-contain transition duration-300 group-hover:scale-[1.02]"
+  662:               />
+  663:             ) : (
+  664:               <ProductImageFallback />
+  665:             )}
+  666:           </div>
+  667:         </div>
+  668: 
+  669:         <div className="flex flex-1 flex-col px-3.5 pb-3.5 pt-3">
+  670:           <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6b7280]">
+  671:             {brandName || item.brandName || item.code || "Brand"}
+  672:           </p>
+  673: 
+  674:           <h3 className="mt-1.5 line-clamp-2 min-h-[38px] text-[13px] font-semibold leading-[1.4] text-[#111827]">
+  675:             {title}
+  676:           </h3>
+  677: 
+  678:           {ratingText ? (
+  679:             <div className="mt-1.5 flex items-center gap-1.5 text-[11px] text-[#4b5563]">
+  680:               <span className="inline-flex items-center gap-1 rounded-full bg-[#f6efe3] px-2 py-1 font-semibold text-[#7a4b16]">
+  681:                 <Star size={11} className="fill-current" />
+  682:                 {ratingText}
+  683:               </span>
+  684:               {ratingCount ? <span>{ratingCount}</span> : null}
+  685:             </div>
+  686:           ) : null}
+  687: 
+  688:           <div className="mt-3 flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
+  689:             <span className="text-[16px] font-bold leading-none text-[#111111]">
+  690:               {formatPrice(item.price)}
+  691:             </span>
+  692:             {item.oldPrice ? (
+  693:               <span className="text-[11px] font-medium text-[#9ca3af] line-through">
+  694:                 {formatPrice(item.oldPrice)}
+  695:               </span>
+  696:             ) : null}
+  697:           </div>
+  698: 
+  699:           {item.taxPrice && item.taxPrice !== item.price ? (
+  700:             <div className="mt-1 text-[11px] font-medium text-[#047857]">
+  701:               Offer price {formatPrice(item.taxPrice)}
+  702:             </div>
+  703:           ) : null}
+  704: 
+  705:           {!item.taxPrice || item.taxPrice === item.price ? (
+  706:             <div className="mt-1 text-[11px] font-medium text-[#6b7280]">
+  707:               GST {item.gst}
+  708:             </div>
+  709:           ) : null}
+  710: 
+  711:           {item.badge ? (
+  712:             <div className="mt-1.5 text-[11px] font-semibold text-[#0f766e]">
+  713:               {normalizePromoText(item.badge)}
+  714:             </div>
+  715:           ) : null}
+  716: 
+  717:         </div>
+  718:       </article>
+  719: 
+  720:       <div
+  721:         onClick={handleRedirect}
+  722:         className="hidden cursor-pointer grid-cols-12 gap-4 border-b border-[#e5e7eb] py-4 transition hover:bg-[#fafcff] md:grid lg:gap-5 lg:py-5"
+  723:       >
+  724:         <div className="col-span-12 md:col-span-3">
+  725:           <div className="relative flex min-h-[148px] items-center justify-center rounded-[10px] bg-white sm:min-h-[184px] md:min-h-[200px]">
+  726:             {item.discount ? (
+  727:               <div className="absolute left-4 top-4 rounded-full bg-[#19c53a] px-4 py-2 text-[12px] font-semibold text-white">
+  728:                 {normalizePromoText(item.discount)}
+  729:               </div>
+  730:             ) : null}
+  731: 
+  732:             {item.image ? (
+  733:               <img
+  734:                 src={item.image}
+  735:                 alt={title}
+  736:                 className="max-h-[148px] w-auto object-contain transition duration-300 hover:scale-[1.02] sm:max-h-[172px] md:max-h-[192px]"
+  737:               />
+  738:             ) : (
+  739:               <div className="h-[148px] w-full max-w-[180px] sm:h-[172px] md:h-[192px]">
+  740:                 <ProductImageFallback />
+  741:               </div>
+  742:             )}
+  743: 
+  744:             <div className="absolute bottom-4 left-4 flex items-center gap-1 rounded-full bg-[#f45d4c] px-3 py-2 text-[11px] font-semibold text-white">
+  745:               <FileText size={12} />
+  746:               PDF
+  747:             </div>
+  748:           </div>
+  749:         </div>
+  750: 
+  751:         <div className="col-span-12 md:col-span-6">
+  752:           <h3 className="text-[16px] font-semibold leading-[1.3] text-[#111827] sm:text-[17px]">
+  753:             {title}
+  754:           </h3>
+  755: 
+  756:           <p className="mt-1.5 text-[14px] font-semibold text-[#5b21b6] sm:text-[16px]">
+  757:             | {item.code}
+  758:           </p>
+  759: 
+  760:           <div className="mt-3 text-[14px] font-semibold text-[#6b7280]">
+  761:             {formatPrice(item.taxPrice)} Incl. of Taxes
+  762:           </div>
+  763: 
+  764:           <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+  765:             <span className="text-[22px] font-bold leading-none text-[#000] sm:text-[24px]">
+  766:               {formatPrice(item.price)}
+  767:             </span>
+  768:             <span className="text-[14px] font-semibold text-[#1f2147]">
+  769:               Each + GST {item.gst}
+  770:             </span>
+  771:             {item.oldPrice ? <span className="text-[18px] text-[#9ca3af]">|</span> : null}
+  772:             {item.oldPrice ? (
+  773:               <span className="text-[14px] font-semibold text-[#8b8b8b] line-through">
+  774:                 {formatPrice(item.oldPrice)}
+  775:               </span>
+  776:             ) : null}
+  777:             {item.off ? (
+  778:               <span className="text-[14px] font-semibold text-[#ff1f1f]">
+  779:                 {item.off}
+  780:               </span>
+  781:             ) : null}
+  782:           </div>
+  783: 
+  784:           <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+  785:             {selectors.map((option, index) => (
+  786:               <button
+  787:                 key={index}
+  788:                 type="button"
+  789:                 onClick={(e) => {
+  790:                   e.preventDefault();
+  791:                   e.stopPropagation();
+  792:                 }}
+  793:                 className="flex h-[46px] items-center justify-between rounded-[8px] border border-[#d1d5db] bg-white px-4 text-left text-[13px] font-medium text-[#555] transition hover:border-[#b8c1cc]"
+  794:               >
+  795:                 <span className="truncate">{option}</span>
+  796:                 <ChevronDown size={17} className="text-[#666]" />
+  797:               </button>
+  798:             ))}
+  799:           </div>
+  800:         </div>
+  801: 
+  802:         <div className="col-span-12 md:col-span-3">
+  803:           <div className="rounded-[12px] bg-[#f5f5f5] p-4">
+  804:             <div
+  805:               className={`flex items-center gap-3 text-[15px] font-bold ${item.stockColor}`}
+  806:             >
+  807:               <PackageCheck size={22} />
+  808:               <span>{item.stock}</span>
+  809:             </div>
+  810: 
+  811:             <div
+  812:               className={`mt-4 flex items-start gap-3 text-[14px] leading-[1.3] ${item.dispatchColor}`}
+  813:             >
+  814:               <Truck size={20} className="mt-1 shrink-0 text-[#7c8798]" />
+  815:               <span>{item.dispatch}</span>
+  816:             </div>
+  817: 
+  818:               <button
+  819:                 type="button"
+  820:                 onClick={(e) => {
+  821:                   e.preventDefault();
+  822:                   e.stopPropagation();
+  823:                   onAddToCart(item);
+  824:                 }}
+  825:               className="mt-5 h-[44px] w-full rounded-[10px] bg-[#111111] text-[14px] font-semibold text-white transition hover:bg-[#183d70]"
+  826:             >
+  827:               Add to Cart
+  828:             </button>
+  829: 
+  830:               <button
+  831:                 type="button"
+  832:                 onClick={(e) => {
+  833:                   e.preventDefault();
+  834:                   e.stopPropagation();
+  835:                   onAddToEnquiry(item);
+  836:                 }}
+  837:               className="mt-3 h-[44px] w-full rounded-[10px] border border-[#111111] bg-white text-[14px] font-semibold text-[#111111] transition hover:bg-[#fafafa]"
+  838:             >
+  839:               Add to Enquiry
+  840:             </button>
+  841: 
+  842:               <button
+  843:                 type="button"
+  844:                 onClick={(e) => {
+  845:                   e.preventDefault();
+  846:                   e.stopPropagation();
+  847:                   onAddToWishlist(item);
+  848:                 }}
+  849:               className="mt-3 h-[40px] w-full rounded-[10px] border border-[#d1d5db] bg-[#f8fafc] text-[13px] font-semibold text-[#374151] transition hover:bg-white"
+  850:             >
+  851:               Save to Wishlist
+  852:             </button>
+  853:           </div>
+  854:         </div>
+  855:       </div>
+  856:     </>
+  857:   );
+  858: }
+  859: 
+  860: function Pagination({
+  861:   currentPage,
+  862:   totalPages,
+  863:   totalItems,
+  864:   itemsPerPage,
+  865:   onPageChange,
+  866: }) {
+  867:   if (!totalItems) return null;
+  868: 
+  869:   const startItem = (currentPage - 1) * itemsPerPage + 1;
+  870:   const endItem = Math.min(currentPage * itemsPerPage, totalItems);
+  871: 
+  872:   const pageNumbers = Array.from({ length: totalPages }, (_, index) => index + 1);
+  873:   const visiblePageNumbers =
+  874:     totalPages <= 5
+  875:       ? pageNumbers
+  876:       : pageNumbers.filter((page) => {
+  877:           const isBoundaryPage = page === 1 || page === totalPages;
+  878:           const isNearCurrentPage = Math.abs(page - currentPage) <= 1;
+  879:           return isBoundaryPage || isNearCurrentPage;
+  880:         });
+  881: 
+  882:   return (
+  883:       <div className="pt-8 max-[1439px]:pt-8">
+  884:       <div className="text-center text-[13px] font-medium text-[#666] sm:text-[18px]">
+  885:         Showing {startItem}-{endItem} of {totalItems} Products
+  886:       </div>
+  887: 
+  888:       <div className="mt-4 overflow-x-auto pb-1">
+  889:         <div className="mx-auto flex w-max min-w-full max-w-[570px] items-center justify-center gap-1 rounded-[18px] border border-[#e5e7eb] bg-white p-1.5">
+  890:           <button
+  891:             type="button"
+  892:             onClick={() => onPageChange(Math.max(1, currentPage - 1))}
+  893:             disabled={currentPage === 1}
+  894:             className="flex h-11 w-11 items-center justify-center rounded-[12px] text-[#6b7280] transition hover:bg-[#f8f8f8] disabled:cursor-not-allowed disabled:opacity-40 sm:h-[62px] sm:w-[92px]"
+  895:           >
+  896:             <ChevronLeft size={20} />
+  897:           </button>
+  898: 
+  899:           {visiblePageNumbers.map((page, index) => {
+  900:             const previousPage = visiblePageNumbers[index - 1];
+  901:             const showGap = previousPage && page - previousPage > 1;
+  902: 
+  903:             return (
+  904:               <div key={page} className="flex items-center">
+  905:                 {showGap ? (
+  906:                   <span className="flex h-11 w-7 items-center justify-center text-[13px] font-medium text-[#9ca3af] sm:h-[62px]">
+  907:                     ...
+  908:                   </span>
+  909:                 ) : null}
+  910: 
+  911:                 <button
+  912:                   type="button"
+  913:                   onClick={() => onPageChange(page)}
+  914:                   className={`flex h-11 min-w-[42px] items-center justify-center rounded-[12px] px-2 text-[13px] font-semibold transition sm:h-[62px] sm:w-[64px] sm:text-[18px] ${
+  915:                     currentPage === page
+  916:                       ? "bg-[#111111] text-white"
+  917:                       : "text-[#374151] hover:bg-[#f8f8f8]"
+  918:                   }`}
+  919:                 >
+  920:                   {page}
+  921:                 </button>
+  922:               </div>
+  923:             );
+  924:           })}
+  925: 
+  926:           <button
+  927:             type="button"
+  928:             onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
+  929:             disabled={currentPage === totalPages}
+  930:             className="flex h-11 w-11 items-center justify-center rounded-[12px] text-[#6b7280] transition hover:bg-[#f8f8f8] disabled:cursor-not-allowed disabled:opacity-40 sm:h-[62px] sm:w-[92px]"
+  931:           >
+  932:             <ChevronRight size={20} />
+  933:           </button>
+  934:         </div>
+  935:       </div>
+  936:     </div>
+  937:   );
+  938: }
+  939: 
+  940: export default function ProductListingPage() {
+  941:   const { categorySlug, productSlug } = useParams();
+  942:   const { state } = useLocation();
+  943:   const [searchParams] = useSearchParams();
+  944:   const [openFilter, setOpenFilter] = useState("Brand");
+  945:   const [selectedFilters, setSelectedFilters] = useState({});
+  946:   const [showMobileFilters, setShowMobileFilters] = useState(false);
+  947:   const [showMobileSort, setShowMobileSort] = useState(false);
+  948:   const [sortBy, setSortBy] = useState("position");
+  949:   const [sortOrder, setSortOrder] = useState("asc");
+  950:   const [currentPage, setCurrentPage] = useState(1);
+  951: 
+  952:   const bannerSource = state?.source || searchParams.get("source") || "";
+  953:   const incomingFilterType = state?.filterType || searchParams.get("filterType") || "";
+  954:   const incomingFilterValue = state?.filterValue || searchParams.get("filterValue") || "";
+  955:   const incomingProductTitle = state?.productTitle || searchParams.get("productTitle") || "";
+  956:   const incomingProductType = state?.productType || searchParams.get("category") || "";
+  957:   const incomingSelectedCategory =
+  958:     state?.selectedCategory || searchParams.get("selectedCategory") || "";
+  959: 
+  960:   useEffect(() => {
+  961:     window.scrollTo({ top: 0, behavior: "smooth" });
+  962:   }, [categorySlug, productSlug, incomingProductType]);
+  963: 
+  964:   useEffect(() => {
+  965:     setSortBy("position");
+  966:     setSortOrder("asc");
+  967:   }, [categorySlug, productSlug, incomingProductType, incomingFilterValue, incomingProductTitle]);
+  968: 
+  969:   useEffect(() => {
+  970:     if (!showMobileFilters && !showMobileSort) return undefined;
+  971: 
+  972:     const previousOverflow = document.body.style.overflow;
+  973:     document.body.style.overflow = "hidden";
+  974: 
+  975:     return () => {
+  976:       document.body.style.overflow = previousOverflow;
+  977:     };
+  978:   }, [showMobileFilters, showMobileSort]);
+  979: 
+  980:   useEffect(() => {
+  981:     if (typeof window === "undefined") return undefined;
+  982: 
+  983:     const handleResize = () => {
+  984:       if (window.innerWidth >= 1024) {
+  985:         setShowMobileFilters(false);
+  986:         setShowMobileSort(false);
+  987:       }
+  988:     };
+  989: 
+  990:     window.addEventListener("resize", handleResize);
+  991:     return () => window.removeEventListener("resize", handleResize);
+  992:   }, []);
+  993: 
+  994:   const isTrustedBrandsFlow = bannerSource === "trusted-brands";
+  995:   const isHeroBannerFlow = bannerSource === "heroBanner";
+  996:   const isProductTypeListingFlow = !categorySlug && !productSlug;
+  997: 
+  998:   const productTypeEntries = useMemo(() => {
+  999:     if (!isProductTypeListingFlow) return [];
+ 1000:     return getProductsForType(incomingProductType);
+ 1001:   }, [isProductTypeListingFlow, incomingProductType]);
+ 1002: 
+ 1003:   const productTypeProductsList = useMemo(() => {
+ 1004:     if (!isProductTypeListingFlow) return [];
+ 1005:     return buildProductTypeListing(productTypeEntries);
+ 1006:   }, [isProductTypeListingFlow, productTypeEntries]);
+ 1007: 
+ 1008:   const normalizedCategory = useMemo(() => {
+ 1009:     if (incomingSelectedCategory) return incomingSelectedCategory;
+ 1010:     if (state?.selectedCategory) return state.selectedCategory;
+ 1011: 
+ 1012:     const match = Object.keys(getAllCatalogCategoryProducts()).find(
+ 1013:       (key) => slugify(key) === categorySlug
+ 1014:     );
+ 1015: 
+ 1016:     return match || unslugify(categorySlug || "");
+ 1017:   }, [incomingSelectedCategory, state, categorySlug]);
+ 1018: 
+ 1019:   const currentCategoryProducts = useMemo(() => {
+ 1020:     return getCatalogCategoryProducts(normalizedCategory);
+ 1021:   }, [normalizedCategory]);
+ 1022: 
+ 1023:   const categoryWideProductsList = useMemo(
+ 1024:     () => buildListingProductsForCategory(currentCategoryProducts, normalizedCategory),
+ 1025:     [currentCategoryProducts, normalizedCategory]
+ 1026:   );
+ 1027: 
+ 1028:   const fallbackProductMatch = useMemo(() => {
+ 1029:     const searchableValue = incomingProductTitle || productSlug;
+ 1030: 
+ 1031:     if (!searchableValue) return null;
+ 1032: 
+ 1033:     return (
+ 1034:       Object.values(getAllCatalogCategoryProducts())
+ 1035:         .flat()
+ 1036:         .find((item) => slugify(item?.title || "") === slugify(searchableValue)) ||
+ 1037:       null
+ 1038:     );
+ 1039:   }, [incomingProductTitle, productSlug]);
+ 1040: 
+ 1041:   const currentProduct = useMemo(() => {
+ 1042:     if (state?.product) return state.product;
+ 1043: 
+ 1044:     return (
+ 1045:       findMatchingProduct(currentCategoryProducts, incomingProductTitle) ||
+ 1046:       findMatchingProduct(currentCategoryProducts, productSlug) ||
+ 1047:       fallbackProductMatch
+ 1048:     );
+ 1049:   }, [state, currentCategoryProducts, incomingProductTitle, productSlug, fallbackProductMatch]);
+ 1050: 
+ 1051:   const currentBrand = useMemo(() => {
+ 1052:     if (state?.brand) return state.brand;
+ 1053: 
+ 1054:     if (isHeroBannerFlow && incomingFilterType === "brand") {
+ 1055:       return (
+ 1056:         findMatchingBrand(currentProduct, incomingFilterValue) ||
+ 1057:         currentProduct?.brands?.[0] ||
+ 1058:         null
+ 1059:       );
+ 1060:     }
+ 1061: 
+ 1062:     return currentProduct?.brands?.[0] || null;
+ 1063:   }, [state, currentProduct, isHeroBannerFlow, incomingFilterType, incomingFilterValue]);
+ 1064: 
+ 1065:   useEffect(() => {
+ 1066:     const nextFilters = {};
+ 1067: 
+ 1068:     if (!isProductTypeListingFlow && (currentProduct?.title || incomingProductTitle)) {
+ 1069:       nextFilters.Product = [currentProduct?.title || incomingProductTitle];
+ 1070:     }
+ 1071: 
+ 1072:     if ((state?.brand || incomingFilterType === "brand") && (currentBrand?.name || incomingFilterValue)) {
+ 1073:       nextFilters.Brand = [currentBrand?.name || incomingFilterValue];
+ 1074:     }
+ 1075: 
+ 1076:     if (incomingFilterType === "category" && incomingFilterValue) {
+ 1077:       nextFilters.Category = [incomingFilterValue];
+ 1078:     }
+ 1079: 
+ 1080:     setSelectedFilters(nextFilters);
+ 1081:   }, [
+ 1082:     categorySlug,
+ 1083:     productSlug,
+ 1084:     incomingProductType,
+ 1085:     incomingFilterType,
+ 1086:     incomingFilterValue,
+ 1087:     incomingProductTitle,
+ 1088:     isProductTypeListingFlow,
+ 1089:     state,
+ 1090:     currentBrand,
+ 1091:     currentProduct,
+ 1092:   ]);
+ 1093: 
+ 1094:   const baseProductsList = useMemo(() => {
+ 1095:     if (isProductTypeListingFlow) {
+ 1096:       return productTypeProductsList;
+ 1097:     }
+ 1098: 
+ 1099:     if (categoryWideProductsList.length) {
+ 1100:       return categoryWideProductsList;
+ 1101:     }
+ 1102: 
+ 1103:     if (isTrustedBrandsFlow && state?.product && state?.brand) {
+ 1104:       return toListingProducts(state.product, state.brand);
+ 1105:     }
+ 1106: 
+ 1107:     const shouldUseSingleBrand =
+ 1108:       Boolean(state?.brand) || (isHeroBannerFlow && incomingFilterType === "brand");
+ 1109: 
+ 1110:     return buildListingProductsForProduct(currentProduct, {
+ 1111:       selectedBrand: shouldUseSingleBrand ? currentBrand : null,
+ 1112:       includeAllBrands: !shouldUseSingleBrand,
+ 1113:       categoryName: normalizedCategory,
+ 1114:     });
+ 1115:   }, [
+ 1116:     isProductTypeListingFlow,
+ 1117:     productTypeProductsList,
+ 1118:     isTrustedBrandsFlow,
+ 1119:     state,
+ 1120:     currentProduct,
+ 1121:     currentBrand,
+ 1122:     categoryWideProductsList,
+ 1123:     isHeroBannerFlow,
+ 1124:     incomingFilterType,
+ 1125:     normalizedCategory,
+ 1126:   ]);
+ 1127: 
+ 1128:   const indexedProductsList = useMemo(
+ 1129:     () => baseProductsList.map((item, index) => ({ ...item, originalIndex: index })),
+ 1130:     [baseProductsList]
+ 1131:   );
+ 1132: 
+ 1133:   const visibleFilterSections = useMemo(
+ 1134:     () => buildVisibleFilterSections(indexedProductsList, normalizedCategory),
+ 1135:     [indexedProductsList, normalizedCategory]
+ 1136:   );
+ 1137: 
+ 1138:   const filteredProductsList = useMemo(() => {
+ 1139:     const activeFilters = Object.entries(selectedFilters).filter(([, values]) => values?.length);
+ 1140: 
+ 1141:     if (!activeFilters.length) return indexedProductsList;
+ 1142: 
+ 1143:     return indexedProductsList.filter((item) =>
+ 1144:       activeFilters.every(([sectionTitle, values]) =>
+ 1145:         values.some((value) =>
+ 1146:           doesItemMatchFilter(sectionTitle, item, value, normalizedCategory)
+ 1147:         )
+ 1148:       )
+ 1149:     );
+ 1150:   }, [indexedProductsList, normalizedCategory, selectedFilters]);
+ 1151: 
+ 1152:   const sortedProductsList = useMemo(
+ 1153:     () => sortProducts(filteredProductsList, sortBy, sortOrder, currentBrand?.name || ""),
+ 1154:     [currentBrand, filteredProductsList, sortBy, sortOrder]
+ 1155:   );
+ 1156: 
+ 1157:   const totalResults = sortedProductsList.length;
+ 1158:   const totalPages = Math.max(1, Math.ceil(totalResults / PRODUCTS_PER_PAGE));
+ 1159: 
+ 1160:   const paginatedProductsList = useMemo(() => {
+ 1161:     const startIndex = (currentPage - 1) * PRODUCTS_PER_PAGE;
+ 1162:     return sortedProductsList.slice(startIndex, startIndex + PRODUCTS_PER_PAGE);
+ 1163:   }, [currentPage, sortedProductsList]);
+ 1164: 
+ 1165:   const activeFilterCount = useMemo(
+ 1166:     () => Object.values(selectedFilters).reduce((sum, values) => sum + values.length, 0),
+ 1167:     [selectedFilters]
+ 1168:   );
+ 1169: 
+ 1170:   const selectedCategoryValues = selectedFilters.Category || [];
+ 1171:   const selectedBrandValues = selectedFilters.Brand || [];
+ 1172:   const selectedModelValues = selectedFilters.Model || [];
+ 1173:   const mobileProductCountLabel = `${totalResults} Product${
+ 1174:     totalResults === 1 ? "" : "s"
+ 1175:   }`;
+ 1176:   const currentSortLabel =
+ 1177:     SORT_OPTIONS.find((option) => option.value === sortBy)?.label || "Position";
+ 1178: 
+ 1179:   const openMobileFilterDrawer = (sectionTitle = "Brand") => {
+ 1180:     setOpenFilter(sectionTitle);
+ 1181:     setShowMobileFilters(true);
+ 1182:   };
+ 1183: 
+ 1184:   useEffect(() => {
+ 1185:     setCurrentPage(1);
+ 1186:   }, [
+ 1187:     selectedFilters,
+ 1188:     sortBy,
+ 1189:     sortOrder,
+ 1190:     categorySlug,
+ 1191:     productSlug,
+ 1192:     incomingProductType,
+ 1193:     incomingFilterValue,
+ 1194:     incomingProductTitle,
+ 1195:     incomingSelectedCategory,
+ 1196:     baseProductsList,
+ 1197:   ]);
+ 1198: 
+ 1199:   useEffect(() => {
+ 1200:     if (currentPage <= totalPages) return;
+ 1201:     setCurrentPage(totalPages);
+ 1202:   }, [currentPage, totalPages]);
+ 1203: 
+ 1204:   const heading = useMemo(() => {
+ 1205:     if (isProductTypeListingFlow && incomingProductType) {
+ 1206:       return `${incomingProductType.replace(/-/g, " ").toUpperCase()} Products`;
+ 1207:     }
+ 1208: 
+ 1209:     if (isProductTypeListingFlow) {
+ 1210:       return "All Products";
+ 1211:     }
+ 1212: 
+ 1213:     if (isHeroBannerFlow && currentProduct?.title && incomingFilterType !== "brand") {
+ 1214:       return `${currentProduct.title} Products`;
+ 1215:     }
+ 1216: 
+ 1217:     if (isHeroBannerFlow && currentProduct?.title && currentBrand?.name && incomingFilterType === "brand") {
+ 1218:       return `${currentProduct.title} - ${currentBrand.name} Products`;
+ 1219:     }
+ 1220: 
+ 1221:     if (currentProduct?.title && currentBrand?.name) {
+ 1222:       return `${currentProduct.title} - ${currentBrand.name} Products`;
+ 1223:     }
+ 1224: 
+ 1225:     if (currentProduct?.title) {
+ 1226:       return `${currentProduct.title} Products`;
+ 1227:     }
+ 1228: 
+ 1229:     if (productSlug) {
+ 1230:       return `${productSlug.replace(/-/g, " ").toUpperCase()} Products`;
+ 1231:     }
+ 1232: 
+ 1233:     return "Products";
+ 1234:   }, [
+ 1235:     isProductTypeListingFlow,
+ 1236:     incomingProductType,
+ 1237:     isHeroBannerFlow,
+ 1238:     currentProduct,
+ 1239:     currentBrand,
+ 1240:     incomingFilterType,
+ 1241:     productSlug,
+ 1242:   ]);
+ 1243: 
+ 1244:   const handleAddToCart = (item) => {
+ 1245:     const payload = {
+ 1246:       product: item,
+ 1247:       qty: 1,
+ 1248:       brandName: item.brandName || currentBrand?.name || "Brand",
+ 1249:       parentProduct: item.parentProduct || currentProduct?.title || "",
+ 1250:       categorySlug: item.categorySlug || categorySlug || slugify(incomingSelectedCategory || ""),
+ 1251:     };
+ 1252: 
+ 1253:     addCartItem(payload);
+ 1254:   };
+ 1255: 
+ 1256:   const handleAddToEnquiry = (item) => {
+ 1257:     const payload = {
+ 1258:       product: item,
+ 1259:       qty: 1,
+ 1260:       brandName: item.brandName || currentBrand?.name || "Brand",
+ 1261:       parentProduct: item.parentProduct || currentProduct?.title || "",
+ 1262:       categorySlug: item.categorySlug || categorySlug || slugify(incomingSelectedCategory || ""),
+ 1263:     };
+ 1264: 
+ 1265:     addEnquiryItem(payload);
+ 1266:   };
+ 1267: 
+ 1268:   const handleAddToWishlist = (item) => {
+ 1269:     const payload = {
+ 1270:       product: item,
+ 1271:       brandName: item.brandName || currentBrand?.name || "Brand",
+ 1272:       parentProduct: item.parentProduct || currentProduct?.title || "",
+ 1273:       categorySlug: item.categorySlug || categorySlug || slugify(incomingSelectedCategory || ""),
+ 1274:       relatedSlug: slugify(item.title || ""),
+ 1275:     };
+ 1276: 
+ 1277:     addWishlistItem(payload);
+ 1278:   };
+ 1279: 
+ 1280:   const toggleFilter = (sectionTitle, optionLabel) => {
+ 1281:     setSelectedFilters((current) => {
+ 1282:       const existingValues = current[sectionTitle] || [];
+ 1283:       const nextValues = existingValues.includes(optionLabel)
+ 1284:         ? existingValues.filter((value) => value !== optionLabel)
+ 1285:         : [...existingValues, optionLabel];
+ 1286: 
+ 1287:       if (!nextValues.length) {
+ 1288:         const { [sectionTitle]: removedSection, ...rest } = current;
+ 1289:         void removedSection;
+ 1290:         return rest;
+ 1291:       }
+ 1292: 
+ 1293:       return {
+ 1294:         ...current,
+ 1295:         [sectionTitle]: nextValues,
+ 1296:       };
+ 1297:     });
+ 1298:   };
+ 1299: 
+ 1300:   const filterPanel = (
+ 1301:     <div className="rounded-[14px] border border-[#e5e7eb] bg-white p-4">
+ 1302:       <div className="flex items-center justify-between gap-3">
+ 1303:         <h2 className="text-[20px] font-bold text-[#111827] sm:text-[22px]">Filters</h2>
+ 1304:         {activeFilterCount > 0 ? (
+ 1305:           <button
+ 1306:             type="button"
+ 1307:             onClick={() => setSelectedFilters({})}
+ 1308:             className="text-[13px] font-semibold text-[#111111] underline"
+ 1309:           >
+ 1310:             Clear all
+ 1311:           </button>
+ 1312:         ) : null}
+ 1313:       </div>
+ 1314: 
+ 1315:       <div className="mt-5 border-t border-[#e5e7eb]">
+ 1316:         {visibleFilterSections.length > 0 ? visibleFilterSections.map((section) => {
+ 1317:           const isOpen = openFilter === section.title;
+ 1318: 
+ 1319:           return (
+ 1320:             <div key={section.title} className="border-b border-[#e5e7eb]">
+ 1321:               <button
+ 1322:                 type="button"
+ 1323:                 onClick={() => setOpenFilter(isOpen ? "" : section.title)}
+ 1324:                 className="flex w-full items-center justify-between py-4 text-left"
+ 1325:               >
+ 1326:                 <span className="text-[15px] font-semibold text-[#1f2940]">
+ 1327:                   {section.title}
+ 1328:                 </span>
+ 1329: 
+ 1330:                 {isOpen ? (
+ 1331:                   <ChevronDown size={18} className="text-[#6b7280]" />
+ 1332:                 ) : (
+ 1333:                   <ChevronRight size={18} className="text-[#6b7280]" />
+ 1334:                 )}
+ 1335:               </button>
+ 1336: 
+ 1337:               {isOpen && (
+ 1338:                 <div className="pb-4">
+ 1339:                   <div>
+ 1340:                     {section.options.length > 0 ? (
+ 1341:                       section.options.map((option) => (
+ 1342:                         <label
+ 1343:                           key={`${section.title}-${option.label}`}
+ 1344:                           className="flex cursor-pointer items-center justify-between gap-2 py-1.5"
+ 1345:                         >
+ 1346:                           <div className="flex min-w-0 items-center gap-2">
+ 1347:                             <input
+ 1348:                               type="checkbox"
+ 1349:                               checked={(selectedFilters[section.title] || []).includes(
+ 1350:                                 option.label
+ 1351:                               )}
+ 1352:                               onChange={() => toggleFilter(section.title, option.label)}
+ 1353:                               className="h-4 w-4 shrink-0 border-[#cfd8e3]"
+ 1354:                             />
+ 1355:                             <span className="block max-w-[180px] overflow-hidden text-ellipsis whitespace-nowrap text-[12px] text-[#334155] sm:max-w-[220px]">
+ 1356:                               {option.label}
+ 1357:                             </span>
+ 1358:                           </div>
+ 1359: 
+ 1360:                           <span className="shrink-0 text-[11px] font-medium text-[#94a3b8]">
+ 1361:                             {option.count}
+ 1362:                           </span>
+ 1363:                         </label>
+ 1364:                       ))
+ 1365:                     ) : (
+ 1366:                       <div className="py-2 text-[12px] text-[#94a3b8]">
+ 1367:                         No options available
+ 1368:                       </div>
+ 1369:                     )}
+ 1370:                   </div>
+ 1371:                 </div>
+ 1372:               )}
+ 1373:             </div>
+ 1374:           );
+ 1375:         }) : (
+ 1376:           <div className="py-4 text-[13px] text-[#64748b]">
+ 1377:             No filters available for this result.
+ 1378:           </div>
+ 1379:         )}
+ 1380:       </div>
+ 1381:     </div>
+ 1382:   );
+ 1383: 
+ 1384:   return (
+ 1385:     <section className="min-h-screen overflow-x-hidden bg-[#fcfbf8] px-3 py-4 pb-28 sm:px-5 sm:py-5 sm:pb-24 lg:h-[calc(100vh-126px)] lg:min-h-0 lg:overflow-hidden lg:bg-white lg:px-6 lg:py-6">
+ 1386:       <div className="page-shell lg:h-full">
+ 1387:         <div className="grid grid-cols-12 items-start gap-5 lg:h-full lg:gap-6">
+ 1388:           <aside className="col-span-12 hidden self-start lg:col-span-3 lg:block lg:h-full lg:overflow-y-auto lg:pr-1 xl:col-span-3 2xl:col-span-2">
+ 1389:               {filterPanel}
+ 1390:           </aside>
+ 1391: 
+ 1392:           <div className="col-span-12 lg:col-span-9 lg:h-full lg:overflow-y-auto lg:pr-1 xl:col-span-9 2xl:col-span-10">
+ 1393:             <div>
+ 1394:               <div className="mb-5 rounded-[20px] border border-[#efe7db] bg-white px-4 py-4 shadow-[0_14px_30px_rgba(15,23,42,0.04)] md:hidden">
+ 1395:                 <div className="flex items-start justify-between gap-3">
+ 1396:                   <div className="min-w-0">
+ 1397:                     <h1 className="text-[18px] font-bold leading-tight text-[#111111]">
+ 1398:                       {heading}
+ 1399:                     </h1>
+ 1400:                     <p className="mt-1 text-[12px] font-medium text-[#6b7280]">
+ 1401:                       {mobileProductCountLabel}
+ 1402:                     </p>
+ 1403:                   </div>
+ 1404: 
+ 1405:                   <button
+ 1406:                     type="button"
+ 1407:                     className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#e7dfd3] bg-[#faf6ef] text-[#44403c]"
+ 1408:                     aria-label="Scroll to top"
+ 1409:                     onClick={() =>
+ 1410:                       window.scrollTo({ top: 0, behavior: "smooth" })
+ 1411:                     }
+ 1412:                   >
+ 1413:                     <svg
+ 1414:                       width="18"
+ 1415:                       height="18"
+ 1416:                       viewBox="0 0 24 24"
+ 1417:                       fill="none"
+ 1418:                       stroke="currentColor"
+ 1419:                       strokeWidth="2.2"
+ 1420:                       strokeLinecap="round"
+ 1421:                       strokeLinejoin="round"
+ 1422:                     >
+ 1423:                       <path d="M12 19V5" />
+ 1424:                       <path d="m5 12 7-7 7 7" />
+ 1425:                     </svg>
+ 1426:                   </button>
+ 1427:                 </div>
+ 1428: 
+ 1429:                 <div className="mt-4 flex gap-2.5 overflow-x-auto pb-1.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+ 1430:                   <button
+ 1431:                     type="button"
+ 1432:                     onClick={() => openMobileFilterDrawer("Brand")}
+ 1433:                     className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[14px] border border-[#e5ddd0] bg-[#faf6ef] px-4 text-[12px] font-semibold leading-none text-[#111111] shadow-[0_1px_0_rgba(255,255,255,0.7)_inset]"
+ 1434:                   >
+ 1435:                     <SlidersHorizontal size={15} />
+ 1436:                     Filters
+ 1437:                     {activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
+ 1438:                   </button>
+ 1439: 
+ 1440:                   <button
+ 1441:                     type="button"
+ 1442:                     onClick={() => openMobileFilterDrawer("Category")}
+ 1443:                     className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[14px] border border-[#ece7de] bg-white px-4 text-[12px] font-medium leading-none text-[#374151]"
+ 1444:                   >
+ 1445:                     <LayoutGrid size={15} />
+ 1446:                     <span className="max-w-[112px] truncate">{selectedCategoryValues[0] || "Category"}</span>
+ 1447:                   </button>
+ 1448: 
+ 1449:                   <button
+ 1450:                     type="button"
+ 1451:                     onClick={() => openMobileFilterDrawer("Brand")}
+ 1452:                     className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[14px] border border-[#ece7de] bg-white px-4 text-[12px] font-medium leading-none text-[#374151]"
+ 1453:                   >
+ 1454:                     <span className="max-w-[112px] truncate">{selectedBrandValues[0] || "Brand"}</span>
+ 1455:                   </button>
+ 1456: 
+ 1457:                   <button
+ 1458:                     type="button"
+ 1459:                     onClick={() => setShowMobileSort(true)}
+ 1460:                     className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[14px] border border-[#ece7de] bg-white px-4 text-[12px] font-medium leading-none text-[#374151]"
+ 1461:                   >
+ 1462:                     <ArrowUpDown size={15} />
+ 1463:                     Price
+ 1464:                   </button>
+ 1465: 
+ 1466:                   {visibleFilterSections.some((section) => section.title === "Model") ? (
+ 1467:                     <button
+ 1468:                       type="button"
+ 1469:                       onClick={() => openMobileFilterDrawer("Model")}
+ 1470:                       className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[14px] border border-[#ece7de] bg-white px-4 text-[12px] font-medium leading-none text-[#374151]"
+ 1471:                     >
+ 1472:                       <span className="max-w-[112px] truncate">{selectedModelValues[0] || "Model"}</span>
+ 1473:                     </button>
+ 1474:                   ) : null}
+ 1475:                 </div>
+ 1476:               </div>
+ 1477: 
+ 1478:               <div className="hidden flex-col gap-5 md:flex md:flex-row md:items-start md:justify-between">
+ 1479:                 <h1 className="text-[22px] font-bold leading-tight text-[#000] md:text-[26px] xl:text-[28px]">
+ 1480:                   {heading}
+ 1481:                 </h1>
+ 1482: 
+ 1483:                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
+ 1484:                   <button
+ 1485:                     type="button"
+ 1486:                     onClick={() => setShowMobileFilters(true)}
+ 1487:                     className="inline-flex h-[44px] items-center justify-center gap-2 rounded-[10px] border border-[#d7d7d7] bg-white px-4 text-[13px] font-semibold text-[#111111] transition hover:bg-[#fafafa] lg:hidden"
+ 1488:                   >
+ 1489:                     <SlidersHorizontal size={17} />
+ 1490:                     Filters
+ 1491:                     {activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
+ 1492:                   </button>
+ 1493: 
+ 1494:                   <label className="relative min-w-0 sm:min-w-[196px]">
+ 1495:                     <span className="mb-1 block text-[13px] text-[#777]">Sort By</span>
+ 1496:                     <select
+ 1497:                       aria-label="Sort products"
+ 1498:                       value={sortBy}
+ 1499:                       onChange={(event) => setSortBy(event.target.value)}
+ 1500:                       className="h-[46px] w-full appearance-none rounded-[8px] border border-[#d7d7d7] bg-white px-4 pr-10 text-[15px] font-medium text-[#111111] outline-none transition focus:border-[#111111]"
+ 1501:                     >
+ 1502:                       {SORT_OPTIONS.map((option) => (
+ 1503:                         <option key={option.value} value={option.value}>
+ 1504:                           {option.label}
+ 1505:                         </option>
+ 1506:                       ))}
+ 1507:                     </select>
+ 1508:                     <ChevronDown
+ 1509:                       size={18}
+ 1510:                       className="pointer-events-none absolute right-3 top-[35px] text-[#444444]"
+ 1511:                     />
+ 1512:                   </label>
+ 1513: 
+ 1514:                   <label className="relative min-w-0 sm:min-w-[196px]">
+ 1515:                     <span className="mb-1 block text-[13px] text-[#777]">Order</span>
+ 1516:                     <select
+ 1517:                       aria-label="Sort order"
+ 1518:                       value={sortOrder}
+ 1519:                       onChange={(event) => setSortOrder(event.target.value)}
+ 1520:                       className="h-[46px] w-full appearance-none rounded-[8px] border border-[#d7d7d7] bg-white px-4 pr-10 text-[15px] font-medium text-[#111111] outline-none transition focus:border-[#111111]"
+ 1521:                     >
+ 1522:                       {SORT_ORDER_OPTIONS.map((option) => (
+ 1523:                         <option key={option.value} value={option.value}>
+ 1524:                           {option.label}
+ 1525:                         </option>
+ 1526:                       ))}
+ 1527:                     </select>
+ 1528:                     <ChevronDown
+ 1529:                       size={18}
+ 1530:                       className="pointer-events-none absolute right-3 top-[35px] text-[#444444]"
+ 1531:                     />
+ 1532:                   </label>
+ 1533: 
+ 1534:                   <button
+ 1535:                     type="button"
+ 1536:                     className="self-end text-[#888] transition hover:text-black sm:mt-4"
+ 1537:                     aria-label="Scroll to top"
+ 1538:                     onClick={() =>
+ 1539:                       window.scrollTo({ top: 0, behavior: "smooth" })
+ 1540:                     }
+ 1541:                   >
+ 1542:                     <svg
+ 1543:                       width="20"
+ 1544:                       height="20"
+ 1545:                       viewBox="0 0 24 24"
+ 1546:                       fill="none"
+ 1547:                       stroke="currentColor"
+ 1548:                       strokeWidth="2.2"
+ 1549:                       strokeLinecap="round"
+ 1550:                       strokeLinejoin="round"
+ 1551:                     >
+ 1552:                       <path d="M12 19V5" />
+ 1553:                       <path d="m5 12 7-7 7 7" />
+ 1554:                     </svg>
+ 1555:                   </button>
+ 1556:                 </div>
+ 1557:               </div>
+ 1558: 
+ 1559:               <div className="mt-5 sm:mt-6">
+ 1560:                 {paginatedProductsList.length > 0 ? (
+ 1561:                   <div className="grid grid-cols-2 gap-x-3 gap-y-4 md:block">
+ 1562:                     {paginatedProductsList.map((item) => (
+ 1563:                       <ProductRow
+ 1564:                         key={item.id}
+ 1565:                         item={item}
+ 1566:                         categorySlug={item.categorySlug || categorySlug || "products"}
+ 1567:                         parentProduct={item.parentProduct || currentProduct?.title || ""}
+ 1568:                         brandName={item.brandName || currentBrand?.name || "Brand"}
+ 1569:                         onAddToCart={handleAddToCart}
+ 1570:                         onAddToEnquiry={handleAddToEnquiry}
+ 1571:                         onAddToWishlist={handleAddToWishlist}
+ 1572:                       />
+ 1573:                     ))}
+ 1574:                   </div>
+ 1575:                 ) : (
+ 1576:                   <div className="rounded-[14px] border border-[#e5e7eb] bg-[#fafafa] px-6 py-10 text-center text-[15px] font-medium text-[#475569]">
+ 1577:                     {activeFilterCount > 0
+ 1578:                       ? "No products matched the selected filters."
+ 1579:                       : isProductTypeListingFlow
+ 1580:                         ? "No products matched this product type."
+ 1581:                         : "No products matched this banner filter."}
+ 1582:                   </div>
+ 1583:                 )}
+ 1584:               </div>
+ 1585: 
+ 1586:               <Pagination
+ 1587:                 currentPage={currentPage}
+ 1588:                 totalPages={totalPages}
+ 1589:                 totalItems={totalResults}
+ 1590:                 itemsPerPage={PRODUCTS_PER_PAGE}
+ 1591:                 onPageChange={(page) => {
+ 1592:                   setCurrentPage(page);
+ 1593:                   window.scrollTo({ top: 0, behavior: "smooth" });
+ 1594:                 }}
+ 1595:               />
+ 1596:             </div>
+ 1597:           </div>
+ 1598:         </div>
+ 1599:       </div>
+ 1600: 
+ 1601:       {showMobileFilters ? (
+ 1602:         <div className="fixed inset-0 z-[90] bg-black/40 lg:hidden">
+ 1603:           <button
+ 1604:             type="button"
+ 1605:             aria-label="Close filters"
+ 1606:             onClick={() => setShowMobileFilters(false)}
+ 1607:             className="absolute inset-0"
+ 1608:           />
+ 1609:           <div className="absolute inset-y-0 left-0 w-full max-w-[360px] bg-[#f8fafc] p-4 shadow-[0_18px_45px_rgba(15,23,42,0.22)] sm:max-w-[380px]">
+ 1610:             <div className="mb-4 flex items-center justify-between gap-3">
+ 1611:               <h2 className="text-[18px] font-semibold text-[#111827]">Filters</h2>
+ 1612:               <button
+ 1613:                 type="button"
+ 1614:                 onClick={() => setShowMobileFilters(false)}
+ 1615:                 className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500"
+ 1616:               >
+ 1617:                 <X size={18} />
+ 1618:               </button>
+ 1619:             </div>
+ 1620:             <div className="h-[calc(100vh-96px)] overflow-y-auto pr-1 pb-4">
+ 1621:               {filterPanel}
+ 1622:             </div>
+ 1623:           </div>
+ 1624:         </div>
+ 1625:       ) : null}
+ 1626: 
+ 1627:       {showMobileSort ? (
+ 1628:         <div className="fixed inset-0 z-[95] bg-black/40 lg:hidden">
+ 1629:           <button
+ 1630:             type="button"
+ 1631:             aria-label="Close sort controls"
+ 1632:             onClick={() => setShowMobileSort(false)}
+ 1633:             className="absolute inset-0"
+ 1634:           />
+ 1635:           <div className="absolute inset-x-0 bottom-0 rounded-t-[24px] bg-white px-4 pb-6 pt-5 shadow-[0_-18px_45px_rgba(15,23,42,0.18)]">
+ 1636:             <div className="mx-auto mb-4 h-1.5 w-14 rounded-full bg-[#d6d3d1]" />
+ 1637: 
+ 1638:             <div className="flex items-center justify-between gap-3">
+ 1639:               <div>
+ 1640:                 <h2 className="text-[18px] font-semibold text-[#111827]">Sort Products</h2>
+ 1641:                 <p className="text-[12px] text-[#6b7280]">
+ 1642:                   Update the real listing order for these results.
+ 1643:                 </p>
+ 1644:               </div>
+ 1645:               <button
+ 1646:                 type="button"
+ 1647:                 onClick={() => setShowMobileSort(false)}
+ 1648:                 className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500"
+ 1649:               >
+ 1650:                 <X size={18} />
+ 1651:               </button>
+ 1652:             </div>
+ 1653: 
+ 1654:             <div className="mt-5">
+ 1655:               <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#6b7280]">
+ 1656:                 Sort By
+ 1657:               </p>
+ 1658:               <div className="mt-3 grid grid-cols-2 gap-2.5">
+ 1659:                 {SORT_OPTIONS.map((option) => {
+ 1660:                   const isActive = option.value === sortBy;
+ 1661: 
+ 1662:                   return (
+ 1663:                     <button
+ 1664:                       key={option.value}
+ 1665:                       type="button"
+ 1666:                       onClick={() => setSortBy(option.value)}
+ 1667:                       className={`flex min-h-[46px] items-center rounded-[14px] border px-3 py-3 text-left text-[13px] font-semibold leading-[1.2] transition ${
+ 1668:                         isActive
+ 1669:                           ? "border-[#111111] bg-[#111111] text-white"
+ 1670:                           : "border-[#e7e5e4] bg-[#fafaf9] text-[#1f2937]"
+ 1671:                       }`}
+ 1672:                     >
+ 1673:                       {option.label}
+ 1674:                     </button>
+ 1675:                   );
+ 1676:                 })}
+ 1677:               </div>
+ 1678:             </div>
+ 1679: 
+ 1680:             <div className="mt-5">
+ 1681:               <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#6b7280]">
+ 1682:                 Order
+ 1683:               </p>
+ 1684:               <div className="mt-3 grid grid-cols-2 gap-2.5">
+ 1685:                 {SORT_ORDER_OPTIONS.map((option) => {
+ 1686:                   const isActive = option.value === sortOrder;
+ 1687: 
+ 1688:                   return (
+ 1689:                     <button
+ 1690:                       key={option.value}
+ 1691:                       type="button"
+ 1692:                       onClick={() => setSortOrder(option.value)}
+ 1693:                       className={`flex min-h-[46px] items-center rounded-[14px] border px-3 py-3 text-left text-[13px] font-semibold leading-[1.2] transition ${
+ 1694:                         isActive
+ 1695:                           ? "border-[#111111] bg-[#111111] text-white"
+ 1696:                           : "border-[#e7e5e4] bg-[#fafaf9] text-[#1f2937]"
+ 1697:                       }`}
+ 1698:                     >
+ 1699:                       {option.label}
+ 1700:                     </button>
+ 1701:                   );
+ 1702:                 })}
+ 1703:               </div>
+ 1704:             </div>
+ 1705: 
+ 1706:             <button
+ 1707:               type="button"
+ 1708:               onClick={() => setShowMobileSort(false)}
+ 1709:               className="mt-6 h-11 w-full rounded-full bg-[#111111] text-[14px] font-semibold text-white"
+ 1710:             >
+ 1711:               Done
+ 1712:             </button>
+ 1713:           </div>
+ 1714:         </div>
+ 1715:       ) : null}
+ 1716: 
+ 1717:       <div className="fixed inset-x-0 bottom-0 z-[80] border-t border-[#d6d3d1] bg-[#111111] px-2 pb-[calc(env(safe-area-inset-bottom)+10px)] pt-2 shadow-[0_-10px_30px_rgba(15,23,42,0.18)] lg:hidden">
+ 1718:         <div className="grid grid-cols-3 gap-1.5">
+ 1719:           <button
+ 1720:             type="button"
+ 1721:             onClick={() => setShowMobileSort(true)}
+ 1722:             className="flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-[12px] px-2 py-1 text-center text-[10px] font-semibold uppercase tracking-[0.08em] text-white/95 transition hover:bg-white/10"
+ 1723:           >
+ 1724:             <ArrowUpDown size={16} />
+ 1725:             <span>Sort By</span>
+ 1726:           </button>
+ 1727: 
+ 1728:           <button
+ 1729:             type="button"
+ 1730:             onClick={() => openMobileFilterDrawer("Category")}
+ 1731:             className="flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-[12px] px-2 py-1 text-center text-[10px] font-semibold uppercase tracking-[0.08em] text-white/95 transition hover:bg-white/10"
+ 1732:           >
+ 1733:             <LayoutGrid size={16} />
+ 1734:             <span>Category</span>
+ 1735:           </button>
+ 1736: 
+ 1737:           <button
+ 1738:             type="button"
+ 1739:             onClick={() => openMobileFilterDrawer(openFilter || "Brand")}
+ 1740:             className="flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-[12px] px-2 py-1 text-center text-[10px] font-semibold uppercase tracking-[0.08em] text-white/95 transition hover:bg-white/10"
+ 1741:           >
+ 1742:             <SlidersHorizontal size={16} />
+ 1743:             <span>Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}</span>
+ 1744:           </button>
+ 1745:         </div>
+ 1746:         <div className="mt-1.5 text-center text-[10px] font-medium text-white/60">
+ 1747:           {currentSortLabel} • {sortOrder === "asc" ? "Ascending" : "Descending"}
+ 1748:         </div>
+ 1749:       </div>
+ 1750:     </section>
+ 1751:   );
+ 1752: }
+ 1753: 

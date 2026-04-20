@@ -1,0 +1,3062 @@
+[
+  {
+    "id": "family_switchgear_mccb_siemens-sinova-mccb",
+    "categoryId": "cat_switchgear",
+    "subcategoryId": "subcat_switchgear_mccb",
+    "name": "Siemens Sinova MCCB",
+    "slug": "siemens-sinova-mccb",
+    "description": "Siemens Sinova MCCB product family",
+    "image": "",
+    "brandIds": [
+      "brand_siemens"
+    ],
+    "featured": false,
+    "tags": [
+      "switchgear",
+      "mccb",
+      "siemens"
+    ]
+  },
+  {
+    "id": "family_switchgear_mcb_schneider-electric-mcb",
+    "categoryId": "cat_switchgear",
+    "subcategoryId": "subcat_switchgear_mcb",
+    "name": "Schneider Electric MCB",
+    "slug": "schneider-electric-mcb",
+    "description": "Schneider Electric MCB product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switchgear",
+      "mcb",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switchgear_mcb_lauritz-knudsen-mcb",
+    "categoryId": "cat_switchgear",
+    "subcategoryId": "subcat_switchgear_mcb",
+    "name": "Lauritz Knudsen MCB",
+    "slug": "lauritz-knudsen-mcb",
+    "description": "Lauritz Knudsen MCB product family",
+    "image": "",
+    "brandIds": [
+      "brand_lauritz-knudsen"
+    ],
+    "featured": false,
+    "tags": [
+      "switchgear",
+      "mcb",
+      "lauritz knudsen"
+    ]
+  },
+  {
+    "id": "family_switchgear_mcb_schneider-electric-acti-9-mcb",
+    "categoryId": "cat_switchgear",
+    "subcategoryId": "subcat_switchgear_mcb",
+    "name": "Schneider Electric Acti 9 MCB",
+    "slug": "schneider-electric-acti-9-mcb",
+    "description": "Schneider Electric Acti 9 MCB product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switchgear",
+      "mcb",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switchgear_acb_siemens-acb",
+    "categoryId": "cat_switchgear",
+    "subcategoryId": "subcat_switchgear_acb",
+    "name": "Siemens ACB",
+    "slug": "siemens-acb",
+    "description": "Siemens ACB product family",
+    "image": "",
+    "brandIds": [
+      "brand_siemens"
+    ],
+    "featured": false,
+    "tags": [
+      "switchgear",
+      "acb",
+      "siemens"
+    ]
+  },
+  {
+    "id": "family_switchgear_changeover-switches_electron-changeover-switches",
+    "categoryId": "cat_switchgear",
+    "subcategoryId": "subcat_switchgear_changeover-switches",
+    "name": "Electron Changeover Switches",
+    "slug": "electron-changeover-switches",
+    "description": "Electron Changeover Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_electron"
+    ],
+    "featured": false,
+    "tags": [
+      "switchgear",
+      "changeover switches",
+      "electron"
+    ]
+  },
+  {
+    "id": "family_switchgear_changeover-switches_havells-changeover-switches",
+    "categoryId": "cat_switchgear",
+    "subcategoryId": "subcat_switchgear_changeover-switches",
+    "name": "Havells Changeover Switches",
+    "slug": "havells-changeover-switches",
+    "description": "Havells Changeover Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_havells"
+    ],
+    "featured": false,
+    "tags": [
+      "switchgear",
+      "changeover switches",
+      "havells"
+    ]
+  },
+  {
+    "id": "family_switchgear_rccb_lauritz-knudsen-rccb",
+    "categoryId": "cat_switchgear",
+    "subcategoryId": "subcat_switchgear_rccb",
+    "name": "Lauritz Knudsen RCCB",
+    "slug": "lauritz-knudsen-rccb",
+    "description": "Lauritz Knudsen RCCB product family",
+    "image": "",
+    "brandIds": [
+      "brand_lauritz-knudsen"
+    ],
+    "featured": false,
+    "tags": [
+      "switchgear",
+      "rccb",
+      "lauritz knudsen"
+    ]
+  },
+  {
+    "id": "family_switchgear_rccb_schneider-electric-acti-9-rccb",
+    "categoryId": "cat_switchgear",
+    "subcategoryId": "subcat_switchgear_rccb",
+    "name": "Schneider Electric Acti 9 RCCB",
+    "slug": "schneider-electric-acti-9-rccb",
+    "description": "Schneider Electric Acti 9 RCCB product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switchgear",
+      "rccb",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switchgear_rccb_legrand-rccb",
+    "categoryId": "cat_switchgear",
+    "subcategoryId": "subcat_switchgear_rccb",
+    "name": "Legrand RCCB",
+    "slug": "legrand-rccb",
+    "description": "Legrand RCCB product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switchgear",
+      "rccb",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switchgear_rccb_schneider-electric-rccb",
+    "categoryId": "cat_switchgear",
+    "subcategoryId": "subcat_switchgear_rccb",
+    "name": "Schneider Electric RCCB",
+    "slug": "schneider-electric-rccb",
+    "description": "Schneider Electric RCCB product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switchgear",
+      "rccb",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switchgear_rcbo_legrand-rcbo",
+    "categoryId": "cat_switchgear",
+    "subcategoryId": "subcat_switchgear_rcbo",
+    "name": "Legrand RCBO",
+    "slug": "legrand-rcbo",
+    "description": "Legrand RCBO product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switchgear",
+      "rcbo",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switchgear_rcbo_schneider-electric-acti-9-rcbo",
+    "categoryId": "cat_switchgear",
+    "subcategoryId": "subcat_switchgear_rcbo",
+    "name": "Schneider Electric Acti 9 RCBO",
+    "slug": "schneider-electric-acti-9-rcbo",
+    "description": "Schneider Electric Acti 9 RCBO product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switchgear",
+      "rcbo",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switchgear_mccb_legrand-mccb",
+    "categoryId": "cat_switchgear",
+    "subcategoryId": "subcat_switchgear_mccb",
+    "name": "Legrand MCCB",
+    "slug": "legrand-mccb",
+    "description": "Legrand MCCB product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switchgear",
+      "mccb",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switchgear_mcb_siemens-mcb",
+    "categoryId": "cat_switchgear",
+    "subcategoryId": "subcat_switchgear_mcb",
+    "name": "Siemens MCB",
+    "slug": "siemens-mcb",
+    "description": "Siemens MCB product family",
+    "image": "",
+    "brandIds": [
+      "brand_siemens"
+    ],
+    "featured": false,
+    "tags": [
+      "switchgear",
+      "mcb",
+      "siemens"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_switches_socomec-switches",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_switches",
+    "name": "Socomec Switches",
+    "slug": "socomec-switches",
+    "description": "Socomec Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_socomec"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "switches",
+      "socomec"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_switches_havells-switches",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_switches",
+    "name": "Havells Switches",
+    "slug": "havells-switches",
+    "description": "Havells Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_havells"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "switches",
+      "havells"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_switches_hpl-switches",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_switches",
+    "name": "HPL Switches",
+    "slug": "hpl-switches",
+    "description": "HPL Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_hpl"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "switches",
+      "hpl"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_switches_cands-electric-switches",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_switches",
+    "name": "C&S Electric Switches",
+    "slug": "cands-electric-switches",
+    "description": "C&S Electric Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_cands-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "switches",
+      "c&s electric"
+    ]
+  },
+  {
+    "id": "family_control-gear-and-signalling-devices_selector-switches_schneider-electric-acti-9-selector-switches",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "subcategoryId": "subcat_control-gear-and-signalling-devices_selector-switches",
+    "name": "Schneider Electric Acti 9 Selector Switches",
+    "slug": "schneider-electric-acti-9-selector-switches",
+    "description": "Schneider Electric Acti 9 Selector Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "control gear & signalling devices",
+      "selector switches",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_switches_siemens-switches",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_switches",
+    "name": "Siemens Switches",
+    "slug": "siemens-switches",
+    "description": "Siemens Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_siemens"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "switches",
+      "siemens"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_switches_lauritz-knudsen-switches",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_switches",
+    "name": "Lauritz Knudsen Switches",
+    "slug": "lauritz-knudsen-switches",
+    "description": "Lauritz Knudsen Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_lauritz-knudsen"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "switches",
+      "lauritz knudsen"
+    ]
+  },
+  {
+    "id": "family_switchgear_surge-protection-devices_schneider-electric-acti-9-surge-protection-devices",
+    "categoryId": "cat_switchgear",
+    "subcategoryId": "subcat_switchgear_surge-protection-devices",
+    "name": "Schneider Electric Acti 9 Surge Protection Devices",
+    "slug": "schneider-electric-acti-9-surge-protection-devices",
+    "description": "Schneider Electric Acti 9 Surge Protection Devices product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switchgear",
+      "surge protection devices",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switchgear_hrc-fuse_siemens-hrc-fuse",
+    "categoryId": "cat_switchgear",
+    "subcategoryId": "subcat_switchgear_hrc-fuse",
+    "name": "Siemens HRC Fuse",
+    "slug": "siemens-hrc-fuse",
+    "description": "Siemens HRC Fuse product family",
+    "image": "",
+    "brandIds": [
+      "brand_siemens"
+    ],
+    "featured": false,
+    "tags": [
+      "switchgear",
+      "hrc fuse",
+      "siemens"
+    ]
+  },
+  {
+    "id": "family_switchgear_hrc-fuse_lauritz-knudsen-hrc-fuse",
+    "categoryId": "cat_switchgear",
+    "subcategoryId": "subcat_switchgear_hrc-fuse",
+    "name": "Lauritz Knudsen HRC Fuse",
+    "slug": "lauritz-knudsen-hrc-fuse",
+    "description": "Lauritz Knudsen HRC Fuse product family",
+    "image": "",
+    "brandIds": [
+      "brand_lauritz-knudsen"
+    ],
+    "featured": false,
+    "tags": [
+      "switchgear",
+      "hrc fuse",
+      "lauritz knudsen"
+    ]
+  },
+  {
+    "id": "family_switchgear_hrc-fuse_eaton-hrc-fuse",
+    "categoryId": "cat_switchgear",
+    "subcategoryId": "subcat_switchgear_hrc-fuse",
+    "name": "Eaton HRC Fuse",
+    "slug": "eaton-hrc-fuse",
+    "description": "Eaton HRC Fuse product family",
+    "image": "",
+    "brandIds": [
+      "brand_eaton"
+    ],
+    "featured": false,
+    "tags": [
+      "switchgear",
+      "hrc fuse",
+      "eaton"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_switches_schneider-electric-switches",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_switches",
+    "name": "Schneider Electric Switches",
+    "slug": "schneider-electric-switches",
+    "description": "Schneider Electric Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "switches",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switchgear_mccb_siemens-mccb",
+    "categoryId": "cat_switchgear",
+    "subcategoryId": "subcat_switchgear_mccb",
+    "name": "Siemens MCCB",
+    "slug": "siemens-mccb",
+    "description": "Siemens MCCB product family",
+    "image": "",
+    "brandIds": [
+      "brand_siemens"
+    ],
+    "featured": false,
+    "tags": [
+      "switchgear",
+      "mccb",
+      "siemens"
+    ]
+  },
+  {
+    "id": "family_switchgear_mccb_schneider-electric-mccb",
+    "categoryId": "cat_switchgear",
+    "subcategoryId": "subcat_switchgear_mccb",
+    "name": "Schneider Electric MCCB",
+    "slug": "schneider-electric-mccb",
+    "description": "Schneider Electric MCCB product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switchgear",
+      "mccb",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switchgear_mccb_havells-mccb",
+    "categoryId": "cat_switchgear",
+    "subcategoryId": "subcat_switchgear_mccb",
+    "name": "Havells MCCB",
+    "slug": "havells-mccb",
+    "description": "Havells MCCB product family",
+    "image": "",
+    "brandIds": [
+      "brand_havells"
+    ],
+    "featured": false,
+    "tags": [
+      "switchgear",
+      "mccb",
+      "havells"
+    ]
+  },
+  {
+    "id": "family_switchgear_mccb_lauritz-knudsen-mccb",
+    "categoryId": "cat_switchgear",
+    "subcategoryId": "subcat_switchgear_mccb",
+    "name": "Lauritz Knudsen MCCB",
+    "slug": "lauritz-knudsen-mccb",
+    "description": "Lauritz Knudsen MCCB product family",
+    "image": "",
+    "brandIds": [
+      "brand_lauritz-knudsen"
+    ],
+    "featured": false,
+    "tags": [
+      "switchgear",
+      "mccb",
+      "lauritz knudsen"
+    ]
+  },
+  {
+    "id": "family_switchgear_acb_schneider-electric-acb",
+    "categoryId": "cat_switchgear",
+    "subcategoryId": "subcat_switchgear_acb",
+    "name": "Schneider Electric ACB",
+    "slug": "schneider-electric-acb",
+    "description": "Schneider Electric ACB product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switchgear",
+      "acb",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_control-gear-and-signalling-devices_terminal-blocks_schneider-electric-terminal-blocks",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "subcategoryId": "subcat_control-gear-and-signalling-devices_terminal-blocks",
+    "name": "Schneider Electric Terminal Blocks",
+    "slug": "schneider-electric-terminal-blocks",
+    "description": "Schneider Electric Terminal Blocks product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "control gear & signalling devices",
+      "terminal blocks",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switchgear_acb_lauritz-knudsen-acb",
+    "categoryId": "cat_switchgear",
+    "subcategoryId": "subcat_switchgear_acb",
+    "name": "Lauritz Knudsen ACB",
+    "slug": "lauritz-knudsen-acb",
+    "description": "Lauritz Knudsen ACB product family",
+    "image": "",
+    "brandIds": [
+      "brand_lauritz-knudsen"
+    ],
+    "featured": false,
+    "tags": [
+      "switchgear",
+      "acb",
+      "lauritz knudsen"
+    ]
+  },
+  {
+    "id": "family_control-gear-and-signalling-devices_overload-relays_lauritz-knudsen-overload-relays",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "subcategoryId": "subcat_control-gear-and-signalling-devices_overload-relays",
+    "name": "Lauritz Knudsen Overload Relays",
+    "slug": "lauritz-knudsen-overload-relays",
+    "description": "Lauritz Knudsen Overload Relays product family",
+    "image": "",
+    "brandIds": [
+      "brand_lauritz-knudsen"
+    ],
+    "featured": false,
+    "tags": [
+      "control gear & signalling devices",
+      "overload relays",
+      "lauritz knudsen"
+    ]
+  },
+  {
+    "id": "family_control-gear-and-signalling-devices_overload-relays_schneider-electric-easy-tesys-overload-relays",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "subcategoryId": "subcat_control-gear-and-signalling-devices_overload-relays",
+    "name": "Schneider Electric Easy TeSys Overload Relays",
+    "slug": "schneider-electric-easy-tesys-overload-relays",
+    "description": "Schneider Electric Easy TeSys Overload Relays product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "control gear & signalling devices",
+      "overload relays",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switchgear_mpcb_schneider-electric-easy-tesys-mpcb",
+    "categoryId": "cat_switchgear",
+    "subcategoryId": "subcat_switchgear_mpcb",
+    "name": "Schneider Electric Easy TeSys MPCB",
+    "slug": "schneider-electric-easy-tesys-mpcb",
+    "description": "Schneider Electric Easy TeSys MPCB product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switchgear",
+      "mpcb",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switchgear_mpcb_lauritz-knudsen-mpcb",
+    "categoryId": "cat_switchgear",
+    "subcategoryId": "subcat_switchgear_mpcb",
+    "name": "Lauritz Knudsen MPCB",
+    "slug": "lauritz-knudsen-mpcb",
+    "description": "Lauritz Knudsen MPCB product family",
+    "image": "",
+    "brandIds": [
+      "brand_lauritz-knudsen"
+    ],
+    "featured": false,
+    "tags": [
+      "switchgear",
+      "mpcb",
+      "lauritz knudsen"
+    ]
+  },
+  {
+    "id": "family_control-gear-and-signalling-devices_push-buttons_siemens-sirius-push-buttons",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "subcategoryId": "subcat_control-gear-and-signalling-devices_push-buttons",
+    "name": "Siemens Sirius Push Buttons",
+    "slug": "siemens-sirius-push-buttons",
+    "description": "Siemens Sirius Push Buttons product family",
+    "image": "",
+    "brandIds": [
+      "brand_siemens"
+    ],
+    "featured": false,
+    "tags": [
+      "control gear & signalling devices",
+      "push buttons",
+      "siemens"
+    ]
+  },
+  {
+    "id": "family_control-gear-and-signalling-devices_push-buttons_teknic-push-buttons",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "subcategoryId": "subcat_control-gear-and-signalling-devices_push-buttons",
+    "name": "Teknic Push Buttons",
+    "slug": "teknic-push-buttons",
+    "description": "Teknic Push Buttons product family",
+    "image": "",
+    "brandIds": [
+      "brand_teknic"
+    ],
+    "featured": false,
+    "tags": [
+      "control gear & signalling devices",
+      "push buttons",
+      "teknic"
+    ]
+  },
+  {
+    "id": "family_control-gear-and-signalling-devices_indicating-lamps_siemens-sirius-indicating-lamps",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "subcategoryId": "subcat_control-gear-and-signalling-devices_indicating-lamps",
+    "name": "Siemens Sirius Indicating Lamps",
+    "slug": "siemens-sirius-indicating-lamps",
+    "description": "Siemens Sirius Indicating Lamps product family",
+    "image": "",
+    "brandIds": [
+      "brand_siemens"
+    ],
+    "featured": false,
+    "tags": [
+      "control gear & signalling devices",
+      "indicating lamps",
+      "siemens"
+    ]
+  },
+  {
+    "id": "family_control-gear-and-signalling-devices_indicating-lamps_lauritz-knudsen-indicating-lamps",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "subcategoryId": "subcat_control-gear-and-signalling-devices_indicating-lamps",
+    "name": "Lauritz Knudsen Indicating Lamps",
+    "slug": "lauritz-knudsen-indicating-lamps",
+    "description": "Lauritz Knudsen Indicating Lamps product family",
+    "image": "",
+    "brandIds": [
+      "brand_lauritz-knudsen"
+    ],
+    "featured": false,
+    "tags": [
+      "control gear & signalling devices",
+      "indicating lamps",
+      "lauritz knudsen"
+    ]
+  },
+  {
+    "id": "family_control-gear-and-signalling-devices_indicating-lamps_schneider-electric-harmony-indicating-lamps",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "subcategoryId": "subcat_control-gear-and-signalling-devices_indicating-lamps",
+    "name": "Schneider Electric Harmony Indicating Lamps",
+    "slug": "schneider-electric-harmony-indicating-lamps",
+    "description": "Schneider Electric Harmony Indicating Lamps product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "control gear & signalling devices",
+      "indicating lamps",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_sockets_siemens-sockets",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_sockets",
+    "name": "Siemens Sockets",
+    "slug": "siemens-sockets",
+    "description": "Siemens Sockets product family",
+    "image": "",
+    "brandIds": [
+      "brand_siemens"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "sockets",
+      "siemens"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_sockets_schneider-electric-harmony-sockets",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_sockets",
+    "name": "Schneider Electric Harmony Sockets",
+    "slug": "schneider-electric-harmony-sockets",
+    "description": "Schneider Electric Harmony Sockets product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "sockets",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_control-gear-and-signalling-devices_relays-and-timers_siemens-relays-and-timers",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "subcategoryId": "subcat_control-gear-and-signalling-devices_relays-and-timers",
+    "name": "Siemens Relays & Timers",
+    "slug": "siemens-relays-and-timers",
+    "description": "Siemens Relays & Timers product family",
+    "image": "",
+    "brandIds": [
+      "brand_siemens"
+    ],
+    "featured": false,
+    "tags": [
+      "control gear & signalling devices",
+      "relays & timers",
+      "siemens"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_switches_siemens-sirius-switches",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_switches",
+    "name": "Siemens Sirius Switches",
+    "slug": "siemens-sirius-switches",
+    "description": "Siemens Sirius Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_siemens"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "switches",
+      "siemens"
+    ]
+  },
+  {
+    "id": "family_control-gear-and-signalling-devices_push-buttons_siemens-push-buttons",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "subcategoryId": "subcat_control-gear-and-signalling-devices_push-buttons",
+    "name": "Siemens Push Buttons",
+    "slug": "siemens-push-buttons",
+    "description": "Siemens Push Buttons product family",
+    "image": "",
+    "brandIds": [
+      "brand_siemens"
+    ],
+    "featured": false,
+    "tags": [
+      "control gear & signalling devices",
+      "push buttons",
+      "siemens"
+    ]
+  },
+  {
+    "id": "family_control-gear-and-signalling-devices_indicating-lamps_siemens-indicating-lamps",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "subcategoryId": "subcat_control-gear-and-signalling-devices_indicating-lamps",
+    "name": "Siemens Indicating Lamps",
+    "slug": "siemens-indicating-lamps",
+    "description": "Siemens Indicating Lamps product family",
+    "image": "",
+    "brandIds": [
+      "brand_siemens"
+    ],
+    "featured": false,
+    "tags": [
+      "control gear & signalling devices",
+      "indicating lamps",
+      "siemens"
+    ]
+  },
+  {
+    "id": "family_control-gear-and-signalling-devices_selector-switches_siemens-sirius-selector-switches",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "subcategoryId": "subcat_control-gear-and-signalling-devices_selector-switches",
+    "name": "Siemens Sirius Selector Switches",
+    "slug": "siemens-sirius-selector-switches",
+    "description": "Siemens Sirius Selector Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_siemens"
+    ],
+    "featured": false,
+    "tags": [
+      "control gear & signalling devices",
+      "selector switches",
+      "siemens"
+    ]
+  },
+  {
+    "id": "family_control-gear-and-signalling-devices_motor-starters_siemens-motor-starters",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "subcategoryId": "subcat_control-gear-and-signalling-devices_motor-starters",
+    "name": "Siemens Motor Starters",
+    "slug": "siemens-motor-starters",
+    "description": "Siemens Motor Starters product family",
+    "image": "",
+    "brandIds": [
+      "brand_siemens"
+    ],
+    "featured": false,
+    "tags": [
+      "control gear & signalling devices",
+      "motor starters",
+      "siemens"
+    ]
+  },
+  {
+    "id": "family_control-gear-and-signalling-devices_motor-starters_lauritz-knudsen-motor-starters",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "subcategoryId": "subcat_control-gear-and-signalling-devices_motor-starters",
+    "name": "Lauritz Knudsen Motor Starters",
+    "slug": "lauritz-knudsen-motor-starters",
+    "description": "Lauritz Knudsen Motor Starters product family",
+    "image": "",
+    "brandIds": [
+      "brand_lauritz-knudsen"
+    ],
+    "featured": false,
+    "tags": [
+      "control gear & signalling devices",
+      "motor starters",
+      "lauritz knudsen"
+    ]
+  },
+  {
+    "id": "family_control-gear-and-signalling-devices_soft-starters_siemens-sirius-soft-starters",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "subcategoryId": "subcat_control-gear-and-signalling-devices_soft-starters",
+    "name": "Siemens Sirius Soft Starters",
+    "slug": "siemens-sirius-soft-starters",
+    "description": "Siemens Sirius Soft Starters product family",
+    "image": "",
+    "brandIds": [
+      "brand_siemens"
+    ],
+    "featured": false,
+    "tags": [
+      "control gear & signalling devices",
+      "soft starters",
+      "siemens"
+    ]
+  },
+  {
+    "id": "family_control-gear-and-signalling-devices_soft-starters_schneider-electric-soft-starters",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "subcategoryId": "subcat_control-gear-and-signalling-devices_soft-starters",
+    "name": "Schneider Electric Soft Starters",
+    "slug": "schneider-electric-soft-starters",
+    "description": "Schneider Electric Soft Starters product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "control gear & signalling devices",
+      "soft starters",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_control-gear-and-signalling-devices_power-contactors_siemens-sirius-power-contactors",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "subcategoryId": "subcat_control-gear-and-signalling-devices_power-contactors",
+    "name": "Siemens Sirius Power Contactors",
+    "slug": "siemens-sirius-power-contactors",
+    "description": "Siemens Sirius Power Contactors product family",
+    "image": "",
+    "brandIds": [
+      "brand_siemens"
+    ],
+    "featured": false,
+    "tags": [
+      "control gear & signalling devices",
+      "power contactors",
+      "siemens"
+    ]
+  },
+  {
+    "id": "family_control-gear-and-signalling-devices_relays-and-timers_siemens-sirius-relays-and-timers",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "subcategoryId": "subcat_control-gear-and-signalling-devices_relays-and-timers",
+    "name": "Siemens Sirius Relays & Timers",
+    "slug": "siemens-sirius-relays-and-timers",
+    "description": "Siemens Sirius Relays & Timers product family",
+    "image": "",
+    "brandIds": [
+      "brand_siemens"
+    ],
+    "featured": false,
+    "tags": [
+      "control gear & signalling devices",
+      "relays & timers",
+      "siemens"
+    ]
+  },
+  {
+    "id": "family_control-gear-and-signalling-devices_accessories_siemens-accessories",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "subcategoryId": "subcat_control-gear-and-signalling-devices_accessories",
+    "name": "Siemens Accessories",
+    "slug": "siemens-accessories",
+    "description": "Siemens Accessories product family",
+    "image": "",
+    "brandIds": [
+      "brand_siemens"
+    ],
+    "featured": false,
+    "tags": [
+      "control gear & signalling devices",
+      "accessories",
+      "siemens"
+    ]
+  },
+  {
+    "id": "family_control-gear-and-signalling-devices_power-contactors_siemens-power-contactors",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "subcategoryId": "subcat_control-gear-and-signalling-devices_power-contactors",
+    "name": "Siemens Power Contactors",
+    "slug": "siemens-power-contactors",
+    "description": "Siemens Power Contactors product family",
+    "image": "",
+    "brandIds": [
+      "brand_siemens"
+    ],
+    "featured": false,
+    "tags": [
+      "control gear & signalling devices",
+      "power contactors",
+      "siemens"
+    ]
+  },
+  {
+    "id": "family_control-gear-and-signalling-devices_overload-relays_siemens-sirius-overload-relays",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "subcategoryId": "subcat_control-gear-and-signalling-devices_overload-relays",
+    "name": "Siemens Sirius Overload Relays",
+    "slug": "siemens-sirius-overload-relays",
+    "description": "Siemens Sirius Overload Relays product family",
+    "image": "",
+    "brandIds": [
+      "brand_siemens"
+    ],
+    "featured": false,
+    "tags": [
+      "control gear & signalling devices",
+      "overload relays",
+      "siemens"
+    ]
+  },
+  {
+    "id": "family_control-gear-and-signalling-devices_overload-relays_siemens-overload-relays",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "subcategoryId": "subcat_control-gear-and-signalling-devices_overload-relays",
+    "name": "Siemens Overload Relays",
+    "slug": "siemens-overload-relays",
+    "description": "Siemens Overload Relays product family",
+    "image": "",
+    "brandIds": [
+      "brand_siemens"
+    ],
+    "featured": false,
+    "tags": [
+      "control gear & signalling devices",
+      "overload relays",
+      "siemens"
+    ]
+  },
+  {
+    "id": "family_control-gear-and-signalling-devices_accessories_siemens-sirius-accessories",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "subcategoryId": "subcat_control-gear-and-signalling-devices_accessories",
+    "name": "Siemens Sirius Accessories",
+    "slug": "siemens-sirius-accessories",
+    "description": "Siemens Sirius Accessories product family",
+    "image": "",
+    "brandIds": [
+      "brand_siemens"
+    ],
+    "featured": false,
+    "tags": [
+      "control gear & signalling devices",
+      "accessories",
+      "siemens"
+    ]
+  },
+  {
+    "id": "family_control-gear-and-signalling-devices_terminal-blocks_schneider-electric-tesys-terminal-blocks",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "subcategoryId": "subcat_control-gear-and-signalling-devices_terminal-blocks",
+    "name": "Schneider Electric TeSys Terminal Blocks",
+    "slug": "schneider-electric-tesys-terminal-blocks",
+    "description": "Schneider Electric TeSys Terminal Blocks product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "control gear & signalling devices",
+      "terminal blocks",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_switches_legrand-britzy-switches",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_switches",
+    "name": "Legrand Britzy Switches",
+    "slug": "legrand-britzy-switches",
+    "description": "Legrand Britzy Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "switches",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_switches_legrand-allzy-switches",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_switches",
+    "name": "Legrand Allzy Switches",
+    "slug": "legrand-allzy-switches",
+    "description": "Legrand Allzy Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "switches",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_switches_anchor-by-panasonic-woods-switches",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_switches",
+    "name": "Anchor by Panasonic Woods Switches",
+    "slug": "anchor-by-panasonic-woods-switches",
+    "description": "Anchor by Panasonic Woods Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_anchor-by-panasonic"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "switches",
+      "anchor by panasonic"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_switches_legrand-mylinc-switches",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_switches",
+    "name": "Legrand Mylinc Switches",
+    "slug": "legrand-mylinc-switches",
+    "description": "Legrand Mylinc Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "switches",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_switches_anchor-by-panasonic-roma-switches",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_switches",
+    "name": "Anchor by Panasonic Roma Switches",
+    "slug": "anchor-by-panasonic-roma-switches",
+    "description": "Anchor by Panasonic Roma Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_anchor-by-panasonic"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "switches",
+      "anchor by panasonic"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_switches_legrand-lyncus-switches",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_switches",
+    "name": "Legrand Lyncus Switches",
+    "slug": "legrand-lyncus-switches",
+    "description": "Legrand Lyncus Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "switches",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_switches_schneider-electric-livia-switches",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_switches",
+    "name": "Schneider Electric Livia Switches",
+    "slug": "schneider-electric-livia-switches",
+    "description": "Schneider Electric Livia Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "switches",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_switches_gm-modular-fourfive-switches",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_switches",
+    "name": "GM Modular FourFive Switches",
+    "slug": "gm-modular-fourfive-switches",
+    "description": "GM Modular FourFive Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_gm-modular"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "switches",
+      "gm modular"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_switches_great-white-fiana-switches",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_switches",
+    "name": "Great White Fiana Switches",
+    "slug": "great-white-fiana-switches",
+    "description": "Great White Fiana Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_great-white"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "switches",
+      "great white"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_switches_great-white-trivo-switches",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_switches",
+    "name": "Great White Trivo Switches",
+    "slug": "great-white-trivo-switches",
+    "description": "Great White Trivo Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_great-white"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "switches",
+      "great white"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_sockets_legrand-allzy-sockets",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_sockets",
+    "name": "Legrand Allzy Sockets",
+    "slug": "legrand-allzy-sockets",
+    "description": "Legrand Allzy Sockets product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "sockets",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_sockets_anchor-by-panasonic-roma-sockets",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_sockets",
+    "name": "Anchor by Panasonic Roma Sockets",
+    "slug": "anchor-by-panasonic-roma-sockets",
+    "description": "Anchor by Panasonic Roma Sockets product family",
+    "image": "",
+    "brandIds": [
+      "brand_anchor-by-panasonic"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "sockets",
+      "anchor by panasonic"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_sockets_schneider-electric-livia-sockets",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_sockets",
+    "name": "Schneider Electric Livia Sockets",
+    "slug": "schneider-electric-livia-sockets",
+    "description": "Schneider Electric Livia Sockets product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "sockets",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_sockets_legrand-britzy-sockets",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_sockets",
+    "name": "Legrand Britzy Sockets",
+    "slug": "legrand-britzy-sockets",
+    "description": "Legrand Britzy Sockets product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "sockets",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_sockets_schneider-electric-opale-sockets",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_sockets",
+    "name": "Schneider Electric Opale Sockets",
+    "slug": "schneider-electric-opale-sockets",
+    "description": "Schneider Electric Opale Sockets product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "sockets",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_fan-regulators_anchor-by-panasonic-roma-fan-regulators",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_fan-regulators",
+    "name": "Anchor by Panasonic Roma Fan Regulators",
+    "slug": "anchor-by-panasonic-roma-fan-regulators",
+    "description": "Anchor by Panasonic Roma Fan Regulators product family",
+    "image": "",
+    "brandIds": [
+      "brand_anchor-by-panasonic"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "fan regulators",
+      "anchor by panasonic"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_fan-regulators_legrand-britzy-fan-regulators",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_fan-regulators",
+    "name": "Legrand Britzy Fan Regulators",
+    "slug": "legrand-britzy-fan-regulators",
+    "description": "Legrand Britzy Fan Regulators product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "fan regulators",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_fan-regulators_great-white-fiana-fan-regulators",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_fan-regulators",
+    "name": "Great White Fiana Fan Regulators",
+    "slug": "great-white-fiana-fan-regulators",
+    "description": "Great White Fiana Fan Regulators product family",
+    "image": "",
+    "brandIds": [
+      "brand_great-white"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "fan regulators",
+      "great white"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_fan-regulators_legrand-mylinc-fan-regulators",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_fan-regulators",
+    "name": "Legrand Mylinc Fan Regulators",
+    "slug": "legrand-mylinc-fan-regulators",
+    "description": "Legrand Mylinc Fan Regulators product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "fan regulators",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_fan-regulators_legrand-allzy-fan-regulators",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_fan-regulators",
+    "name": "Legrand Allzy Fan Regulators",
+    "slug": "legrand-allzy-fan-regulators",
+    "description": "Legrand Allzy Fan Regulators product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "fan regulators",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_fan-regulators_schneider-electric-livia-fan-regulators",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_fan-regulators",
+    "name": "Schneider Electric Livia Fan Regulators",
+    "slug": "schneider-electric-livia-fan-regulators",
+    "description": "Schneider Electric Livia Fan Regulators product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "fan regulators",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_fan-regulators_legrand-lyncus-fan-regulators",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_fan-regulators",
+    "name": "Legrand Lyncus Fan Regulators",
+    "slug": "legrand-lyncus-fan-regulators",
+    "description": "Legrand Lyncus Fan Regulators product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "fan regulators",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_fan-regulators_great-white-myrah-fan-regulators",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_fan-regulators",
+    "name": "Great White Myrah Fan Regulators",
+    "slug": "great-white-myrah-fan-regulators",
+    "description": "Great White Myrah Fan Regulators product family",
+    "image": "",
+    "brandIds": [
+      "brand_great-white"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "fan regulators",
+      "great white"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_dimmers_gm-modular-fourfive-dimmers",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_dimmers",
+    "name": "GM Modular FourFive Dimmers",
+    "slug": "gm-modular-fourfive-dimmers",
+    "description": "GM Modular FourFive Dimmers product family",
+    "image": "",
+    "brandIds": [
+      "brand_gm-modular"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "dimmers",
+      "gm modular"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_dimmers_anchor-by-panasonic-roma-dimmers",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_dimmers",
+    "name": "Anchor by Panasonic Roma Dimmers",
+    "slug": "anchor-by-panasonic-roma-dimmers",
+    "description": "Anchor by Panasonic Roma Dimmers product family",
+    "image": "",
+    "brandIds": [
+      "brand_anchor-by-panasonic"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "dimmers",
+      "anchor by panasonic"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_dimmers_legrand-britzy-dimmers",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_dimmers",
+    "name": "Legrand Britzy Dimmers",
+    "slug": "legrand-britzy-dimmers",
+    "description": "Legrand Britzy Dimmers product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "dimmers",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_dimmers_schneider-electric-opale-dimmers",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_dimmers",
+    "name": "Schneider Electric Opale Dimmers",
+    "slug": "schneider-electric-opale-dimmers",
+    "description": "Schneider Electric Opale Dimmers product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "dimmers",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_dimmers_schneider-electric-livia-dimmers",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_dimmers",
+    "name": "Schneider Electric Livia Dimmers",
+    "slug": "schneider-electric-livia-dimmers",
+    "description": "Schneider Electric Livia Dimmers product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "dimmers",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_dimmers_anchor-by-panasonic-vision-dimmers",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_dimmers",
+    "name": "Anchor by Panasonic Vision Dimmers",
+    "slug": "anchor-by-panasonic-vision-dimmers",
+    "description": "Anchor by Panasonic Vision Dimmers product family",
+    "image": "",
+    "brandIds": [
+      "brand_anchor-by-panasonic"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "dimmers",
+      "anchor by panasonic"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_dimmers_legrand-arteor-dimmers",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_dimmers",
+    "name": "Legrand Arteor Dimmers",
+    "slug": "legrand-arteor-dimmers",
+    "description": "Legrand Arteor Dimmers product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "dimmers",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_cover-plates_legrand-britzy-cover-plates",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_cover-plates",
+    "name": "Legrand Britzy Cover Plates",
+    "slug": "legrand-britzy-cover-plates",
+    "description": "Legrand Britzy Cover Plates product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "cover plates",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_cover-plates_anchor-by-panasonic-roma-cover-plates",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_cover-plates",
+    "name": "Anchor by Panasonic Roma Cover Plates",
+    "slug": "anchor-by-panasonic-roma-cover-plates",
+    "description": "Anchor by Panasonic Roma Cover Plates product family",
+    "image": "",
+    "brandIds": [
+      "brand_anchor-by-panasonic"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "cover plates",
+      "anchor by panasonic"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_cover-plates_schneider-electric-livia-cover-plates",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_cover-plates",
+    "name": "Schneider Electric Livia Cover Plates",
+    "slug": "schneider-electric-livia-cover-plates",
+    "description": "Schneider Electric Livia Cover Plates product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "cover plates",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_cover-plates_legrand-mylinc-cover-plates",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_cover-plates",
+    "name": "Legrand Mylinc Cover Plates",
+    "slug": "legrand-mylinc-cover-plates",
+    "description": "Legrand Mylinc Cover Plates product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "cover plates",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_cover-plates_legrand-allzy-cover-plates",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_cover-plates",
+    "name": "Legrand Allzy Cover Plates",
+    "slug": "legrand-allzy-cover-plates",
+    "description": "Legrand Allzy Cover Plates product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "cover plates",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_mounting-boxes_legrand-mounting-boxes",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_mounting-boxes",
+    "name": "Legrand Mounting Boxes",
+    "slug": "legrand-mounting-boxes",
+    "description": "Legrand Mounting Boxes product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "mounting boxes",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_mounting-boxes_anchor-by-panasonic-mounting-boxes",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_mounting-boxes",
+    "name": "Anchor by Panasonic Mounting Boxes",
+    "slug": "anchor-by-panasonic-mounting-boxes",
+    "description": "Anchor by Panasonic Mounting Boxes product family",
+    "image": "",
+    "brandIds": [
+      "brand_anchor-by-panasonic"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "mounting boxes",
+      "anchor by panasonic"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_mounting-boxes_great-white-mounting-boxes",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_mounting-boxes",
+    "name": "Great White Mounting Boxes",
+    "slug": "great-white-mounting-boxes",
+    "description": "Great White Mounting Boxes product family",
+    "image": "",
+    "brandIds": [
+      "brand_great-white"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "mounting boxes",
+      "great white"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_mounting-boxes_schneider-electric-mounting-boxes",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_mounting-boxes",
+    "name": "Schneider Electric Mounting Boxes",
+    "slug": "schneider-electric-mounting-boxes",
+    "description": "Schneider Electric Mounting Boxes product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "mounting boxes",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_mounting-boxes_legrand-arteor-mounting-boxes",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_mounting-boxes",
+    "name": "Legrand Arteor Mounting Boxes",
+    "slug": "legrand-arteor-mounting-boxes",
+    "description": "Legrand Arteor Mounting Boxes product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "mounting boxes",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_communication-outlets_schneider-electric-communication-outlets",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_communication-outlets",
+    "name": "Schneider Electric Communication Outlets",
+    "slug": "schneider-electric-communication-outlets",
+    "description": "Schneider Electric Communication Outlets product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "communication outlets",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_communication-outlets_legrand-britzy-communication-outlets",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_communication-outlets",
+    "name": "Legrand Britzy Communication Outlets",
+    "slug": "legrand-britzy-communication-outlets",
+    "description": "Legrand Britzy Communication Outlets product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "communication outlets",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_communication-outlets_legrand-allzy-communication-outlets",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_communication-outlets",
+    "name": "Legrand Allzy Communication Outlets",
+    "slug": "legrand-allzy-communication-outlets",
+    "description": "Legrand Allzy Communication Outlets product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "communication outlets",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_communication-outlets_great-white-fiana-communication-outlets",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_communication-outlets",
+    "name": "Great White Fiana Communication Outlets",
+    "slug": "great-white-fiana-communication-outlets",
+    "description": "Great White Fiana Communication Outlets product family",
+    "image": "",
+    "brandIds": [
+      "brand_great-white"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "communication outlets",
+      "great white"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_communication-outlets_great-white-trivo-communication-outlets",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_communication-outlets",
+    "name": "Great White Trivo Communication Outlets",
+    "slug": "great-white-trivo-communication-outlets",
+    "description": "Great White Trivo Communication Outlets product family",
+    "image": "",
+    "brandIds": [
+      "brand_great-white"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "communication outlets",
+      "great white"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_communication-outlets_legrand-mylinc-communication-outlets",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_communication-outlets",
+    "name": "Legrand Mylinc Communication Outlets",
+    "slug": "legrand-mylinc-communication-outlets",
+    "description": "Legrand Mylinc Communication Outlets product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "communication outlets",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_communication-outlets_schneider-electric-livia-communication-outlets",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_communication-outlets",
+    "name": "Schneider Electric Livia Communication Outlets",
+    "slug": "schneider-electric-livia-communication-outlets",
+    "description": "Schneider Electric Livia Communication Outlets product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "communication outlets",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_communication-outlets_great-white-myrah-communication-outlets",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_communication-outlets",
+    "name": "Great White Myrah Communication Outlets",
+    "slug": "great-white-myrah-communication-outlets",
+    "description": "Great White Myrah Communication Outlets product family",
+    "image": "",
+    "brandIds": [
+      "brand_great-white"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "communication outlets",
+      "great white"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_communication-outlets_schneider-electric-opale-communication-outlets",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_communication-outlets",
+    "name": "Schneider Electric Opale Communication Outlets",
+    "slug": "schneider-electric-opale-communication-outlets",
+    "description": "Schneider Electric Opale Communication Outlets product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "communication outlets",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_sockets_anchor-by-panasonic-vision-sockets",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_sockets",
+    "name": "Anchor by Panasonic Vision Sockets",
+    "slug": "anchor-by-panasonic-vision-sockets",
+    "description": "Anchor by Panasonic Vision Sockets product family",
+    "image": "",
+    "brandIds": [
+      "brand_anchor-by-panasonic"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "sockets",
+      "anchor by panasonic"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_sockets_hager-insysta-sockets",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_sockets",
+    "name": "Hager Insysta Sockets",
+    "slug": "hager-insysta-sockets",
+    "description": "Hager Insysta Sockets product family",
+    "image": "",
+    "brandIds": [
+      "brand_hager"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "sockets",
+      "hager"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_foot-lights_anchor-by-panasonic-woods-foot-lights",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_foot-lights",
+    "name": "Anchor by Panasonic Woods Foot Lights",
+    "slug": "anchor-by-panasonic-woods-foot-lights",
+    "description": "Anchor by Panasonic Woods Foot Lights product family",
+    "image": "",
+    "brandIds": [
+      "brand_anchor-by-panasonic"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "foot lights",
+      "anchor by panasonic"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_foot-lights_great-white-fiana-foot-lights",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_foot-lights",
+    "name": "Great White Fiana Foot Lights",
+    "slug": "great-white-fiana-foot-lights",
+    "description": "Great White Fiana Foot Lights product family",
+    "image": "",
+    "brandIds": [
+      "brand_great-white"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "foot lights",
+      "great white"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_foot-lights_schneider-electric-livia-foot-lights",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_foot-lights",
+    "name": "Schneider Electric Livia Foot Lights",
+    "slug": "schneider-electric-livia-foot-lights",
+    "description": "Schneider Electric Livia Foot Lights product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "foot lights",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_foot-lights_legrand-mylinc-foot-lights",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_foot-lights",
+    "name": "Legrand Mylinc Foot Lights",
+    "slug": "legrand-mylinc-foot-lights",
+    "description": "Legrand Mylinc Foot Lights product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "foot lights",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_foot-lights_anchor-by-panasonic-roma-foot-lights",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_foot-lights",
+    "name": "Anchor by Panasonic Roma Foot Lights",
+    "slug": "anchor-by-panasonic-roma-foot-lights",
+    "description": "Anchor by Panasonic Roma Foot Lights product family",
+    "image": "",
+    "brandIds": [
+      "brand_anchor-by-panasonic"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "foot lights",
+      "anchor by panasonic"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_foot-lights_legrand-myrius-foot-lights",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_foot-lights",
+    "name": "Legrand Myrius Foot Lights",
+    "slug": "legrand-myrius-foot-lights",
+    "description": "Legrand Myrius Foot Lights product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "foot lights",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_foot-lights_anchor-by-panasonic-vision-foot-lights",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_foot-lights",
+    "name": "Anchor by Panasonic Vision Foot Lights",
+    "slug": "anchor-by-panasonic-vision-foot-lights",
+    "description": "Anchor by Panasonic Vision Foot Lights product family",
+    "image": "",
+    "brandIds": [
+      "brand_anchor-by-panasonic"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "foot lights",
+      "anchor by panasonic"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_foot-lights_legrand-arteor-foot-lights",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_foot-lights",
+    "name": "Legrand Arteor Foot Lights",
+    "slug": "legrand-arteor-foot-lights",
+    "description": "Legrand Arteor Foot Lights product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "foot lights",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_doorbells_gm-modular-g-magic-doorbells",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_doorbells",
+    "name": "GM Modular G-Magic Doorbells",
+    "slug": "gm-modular-g-magic-doorbells",
+    "description": "GM Modular G-Magic Doorbells product family",
+    "image": "",
+    "brandIds": [
+      "brand_gm-modular"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "doorbells",
+      "gm modular"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_doorbells_schneider-electric-opale-doorbells",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_doorbells",
+    "name": "Schneider Electric Opale Doorbells",
+    "slug": "schneider-electric-opale-doorbells",
+    "description": "Schneider Electric Opale Doorbells product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "doorbells",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_doorbells_legrand-lyncus-doorbells",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_doorbells",
+    "name": "Legrand Lyncus Doorbells",
+    "slug": "legrand-lyncus-doorbells",
+    "description": "Legrand Lyncus Doorbells product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "doorbells",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_switches_gm-modular-g-magic-switches",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_switches",
+    "name": "GM Modular G-Magic Switches",
+    "slug": "gm-modular-g-magic-switches",
+    "description": "GM Modular G-Magic Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_gm-modular"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "switches",
+      "gm modular"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_switches_anchor-by-panasonic-switches",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_switches",
+    "name": "Anchor by Panasonic Switches",
+    "slug": "anchor-by-panasonic-switches",
+    "description": "Anchor by Panasonic Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_anchor-by-panasonic"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "switches",
+      "anchor by panasonic"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_sockets_great-white-fiana-sockets",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_sockets",
+    "name": "Great White Fiana Sockets",
+    "slug": "great-white-fiana-sockets",
+    "description": "Great White Fiana Sockets product family",
+    "image": "",
+    "brandIds": [
+      "brand_great-white"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "sockets",
+      "great white"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_sockets_great-white-trivo-sockets",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_sockets",
+    "name": "Great White Trivo Sockets",
+    "slug": "great-white-trivo-sockets",
+    "description": "Great White Trivo Sockets product family",
+    "image": "",
+    "brandIds": [
+      "brand_great-white"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "sockets",
+      "great white"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_sockets_legrand-mylinc-sockets",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_sockets",
+    "name": "Legrand Mylinc Sockets",
+    "slug": "legrand-mylinc-sockets",
+    "description": "Legrand Mylinc Sockets product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "sockets",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_sockets_great-white-myrah-sockets",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_sockets",
+    "name": "Great White Myrah Sockets",
+    "slug": "great-white-myrah-sockets",
+    "description": "Great White Myrah Sockets product family",
+    "image": "",
+    "brandIds": [
+      "brand_great-white"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "sockets",
+      "great white"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_sockets_anchor-by-panasonic-woods-sockets",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_sockets",
+    "name": "Anchor by Panasonic Woods Sockets",
+    "slug": "anchor-by-panasonic-woods-sockets",
+    "description": "Anchor by Panasonic Woods Sockets product family",
+    "image": "",
+    "brandIds": [
+      "brand_anchor-by-panasonic"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "sockets",
+      "anchor by panasonic"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_usb-chargers_anchor-by-panasonic-woods-usb-chargers",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_usb-chargers",
+    "name": "Anchor by Panasonic Woods USB Chargers",
+    "slug": "anchor-by-panasonic-woods-usb-chargers",
+    "description": "Anchor by Panasonic Woods USB Chargers product family",
+    "image": "",
+    "brandIds": [
+      "brand_anchor-by-panasonic"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "usb chargers",
+      "anchor by panasonic"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_usb-chargers_schneider-electric-livia-usb-chargers",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_usb-chargers",
+    "name": "Schneider Electric Livia USB Chargers",
+    "slug": "schneider-electric-livia-usb-chargers",
+    "description": "Schneider Electric Livia USB Chargers product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "usb chargers",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_usb-chargers_gm-modular-fourfive-usb-chargers",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_usb-chargers",
+    "name": "GM Modular FourFive USB Chargers",
+    "slug": "gm-modular-fourfive-usb-chargers",
+    "description": "GM Modular FourFive USB Chargers product family",
+    "image": "",
+    "brandIds": [
+      "brand_gm-modular"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "usb chargers",
+      "gm modular"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_usb-chargers_great-white-myrah-usb-chargers",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_usb-chargers",
+    "name": "Great White Myrah USB Chargers",
+    "slug": "great-white-myrah-usb-chargers",
+    "description": "Great White Myrah USB Chargers product family",
+    "image": "",
+    "brandIds": [
+      "brand_great-white"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "usb chargers",
+      "great white"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_usb-chargers_legrand-myrius-usb-chargers",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_usb-chargers",
+    "name": "Legrand Myrius USB Chargers",
+    "slug": "legrand-myrius-usb-chargers",
+    "description": "Legrand Myrius USB Chargers product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "usb chargers",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_usb-chargers_schneider-electric-opale-usb-chargers",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_usb-chargers",
+    "name": "Schneider Electric Opale USB Chargers",
+    "slug": "schneider-electric-opale-usb-chargers",
+    "description": "Schneider Electric Opale USB Chargers product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "usb chargers",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_usb-chargers_schneider-electric-zencelo-usb-chargers",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_usb-chargers",
+    "name": "Schneider Electric ZENcelo USB Chargers",
+    "slug": "schneider-electric-zencelo-usb-chargers",
+    "description": "Schneider Electric ZENcelo USB Chargers product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "usb chargers",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_cover-plates_anchor-by-panasonic-cover-plates",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_cover-plates",
+    "name": "Anchor by Panasonic Cover Plates",
+    "slug": "anchor-by-panasonic-cover-plates",
+    "description": "Anchor by Panasonic Cover Plates product family",
+    "image": "",
+    "brandIds": [
+      "brand_anchor-by-panasonic"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "cover plates",
+      "anchor by panasonic"
+    ]
+  },
+  {
+    "id": "family_electrical-products_products_legrand-mylinc-products",
+    "categoryId": "cat_electrical-products",
+    "subcategoryId": "subcat_electrical-products_products",
+    "name": "Legrand Mylinc Products",
+    "slug": "legrand-mylinc-products",
+    "description": "Legrand Mylinc Products product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "electrical products",
+      "products",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_cover-plates_legrand-lyncus-cover-plates",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_cover-plates",
+    "name": "Legrand Lyncus Cover Plates",
+    "slug": "legrand-lyncus-cover-plates",
+    "description": "Legrand Lyncus Cover Plates product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "cover plates",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_cover-plates_anchor-by-panasonic-woods-cover-plates",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_cover-plates",
+    "name": "Anchor by Panasonic Woods Cover Plates",
+    "slug": "anchor-by-panasonic-woods-cover-plates",
+    "description": "Anchor by Panasonic Woods Cover Plates product family",
+    "image": "",
+    "brandIds": [
+      "brand_anchor-by-panasonic"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "cover plates",
+      "anchor by panasonic"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_switches_great-white-myrah-switches",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_switches",
+    "name": "Great White Myrah Switches",
+    "slug": "great-white-myrah-switches",
+    "description": "Great White Myrah Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_great-white"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "switches",
+      "great white"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_hospitality-panels_great-white-fiana-hospitality-panels",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_hospitality-panels",
+    "name": "Great White Fiana Hospitality Panels",
+    "slug": "great-white-fiana-hospitality-panels",
+    "description": "Great White Fiana Hospitality Panels product family",
+    "image": "",
+    "brandIds": [
+      "brand_great-white"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "hospitality panels",
+      "great white"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_switches_norisys-cube-series-switches",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_switches",
+    "name": "Norisys Cube Series Switches",
+    "slug": "norisys-cube-series-switches",
+    "description": "Norisys Cube Series Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_norisys"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "switches",
+      "norisys"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_switches_schneider-electric-opale-switches",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_switches",
+    "name": "Schneider Electric Opale Switches",
+    "slug": "schneider-electric-opale-switches",
+    "description": "Schneider Electric Opale Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "switches",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_hospitality-panels_schneider-electric-opale-hospitality-panels",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_hospitality-panels",
+    "name": "Schneider Electric Opale Hospitality Panels",
+    "slug": "schneider-electric-opale-hospitality-panels",
+    "description": "Schneider Electric Opale Hospitality Panels product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "hospitality panels",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_electrical-products_products_hager-insysta-products",
+    "categoryId": "cat_electrical-products",
+    "subcategoryId": "subcat_electrical-products_products",
+    "name": "Hager Insysta Products",
+    "slug": "hager-insysta-products",
+    "description": "Hager Insysta Products product family",
+    "image": "",
+    "brandIds": [
+      "brand_hager"
+    ],
+    "featured": false,
+    "tags": [
+      "electrical products",
+      "products",
+      "hager"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_doorbells_hager-insysta-doorbells",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_doorbells",
+    "name": "Hager Insysta Doorbells",
+    "slug": "hager-insysta-doorbells",
+    "description": "Hager Insysta Doorbells product family",
+    "image": "",
+    "brandIds": [
+      "brand_hager"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "doorbells",
+      "hager"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_switches_schneider-electric-zencelo-switches",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_switches",
+    "name": "Schneider Electric ZENcelo Switches",
+    "slug": "schneider-electric-zencelo-switches",
+    "description": "Schneider Electric ZENcelo Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "switches",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_hospitality-panels_schneider-electric-zencelo-hospitality-panels",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_hospitality-panels",
+    "name": "Schneider Electric ZENcelo Hospitality Panels",
+    "slug": "schneider-electric-zencelo-hospitality-panels",
+    "description": "Schneider Electric ZENcelo Hospitality Panels product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "hospitality panels",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_sockets_gm-modular-fourfive-sockets",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_sockets",
+    "name": "GM Modular FourFive Sockets",
+    "slug": "gm-modular-fourfive-sockets",
+    "description": "GM Modular FourFive Sockets product family",
+    "image": "",
+    "brandIds": [
+      "brand_gm-modular"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "sockets",
+      "gm modular"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_sockets_schneider-electric-zencelo-sockets",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_sockets",
+    "name": "Schneider Electric ZENcelo Sockets",
+    "slug": "schneider-electric-zencelo-sockets",
+    "description": "Schneider Electric ZENcelo Sockets product family",
+    "image": "",
+    "brandIds": [
+      "brand_schneider-electric"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "sockets",
+      "schneider electric"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_sockets_legrand-myrius-sockets",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_sockets",
+    "name": "Legrand Myrius Sockets",
+    "slug": "legrand-myrius-sockets",
+    "description": "Legrand Myrius Sockets product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "sockets",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_sockets_norisys-sockets",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_sockets",
+    "name": "Norisys Sockets",
+    "slug": "norisys-sockets",
+    "description": "Norisys Sockets product family",
+    "image": "",
+    "brandIds": [
+      "brand_norisys"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "sockets",
+      "norisys"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_sockets_norisys-cube-series-sockets",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_sockets",
+    "name": "Norisys Cube Series Sockets",
+    "slug": "norisys-cube-series-sockets",
+    "description": "Norisys Cube Series Sockets product family",
+    "image": "",
+    "brandIds": [
+      "brand_norisys"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "sockets",
+      "norisys"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_sockets_legrand-arteor-sockets",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_sockets",
+    "name": "Legrand Arteor Sockets",
+    "slug": "legrand-arteor-sockets",
+    "description": "Legrand Arteor Sockets product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "sockets",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_pop-up-boxes_legrand-pop-up-boxes",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_pop-up-boxes",
+    "name": "Legrand Pop Up Boxes",
+    "slug": "legrand-pop-up-boxes",
+    "description": "Legrand Pop Up Boxes product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "pop up boxes",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_mounting-boxes_legrand-ekinoxe-mounting-boxes",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_mounting-boxes",
+    "name": "Legrand Ekinoxe Mounting Boxes",
+    "slug": "legrand-ekinoxe-mounting-boxes",
+    "description": "Legrand Ekinoxe Mounting Boxes product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "mounting boxes",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_control-gear-and-signalling-devices_motor-starters_norisys-cube-series-motor-starters",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "subcategoryId": "subcat_control-gear-and-signalling-devices_motor-starters",
+    "name": "Norisys Cube Series Motor Starters",
+    "slug": "norisys-cube-series-motor-starters",
+    "description": "Norisys Cube Series Motor Starters product family",
+    "image": "",
+    "brandIds": [
+      "brand_norisys"
+    ],
+    "featured": false,
+    "tags": [
+      "control gear & signalling devices",
+      "motor starters",
+      "norisys"
+    ]
+  },
+  {
+    "id": "family_switchgear_mcb_havells-mcb",
+    "categoryId": "cat_switchgear",
+    "subcategoryId": "subcat_switchgear_mcb",
+    "name": "Havells MCB",
+    "slug": "havells-mcb",
+    "description": "Havells MCB product family",
+    "image": "",
+    "brandIds": [
+      "brand_havells"
+    ],
+    "featured": false,
+    "tags": [
+      "switchgear",
+      "mcb",
+      "havells"
+    ]
+  },
+  {
+    "id": "family_switchgear_mcb_anchor-by-panasonic-mcb",
+    "categoryId": "cat_switchgear",
+    "subcategoryId": "subcat_switchgear_mcb",
+    "name": "Anchor by Panasonic MCB",
+    "slug": "anchor-by-panasonic-mcb",
+    "description": "Anchor by Panasonic MCB product family",
+    "image": "",
+    "brandIds": [
+      "brand_anchor-by-panasonic"
+    ],
+    "featured": false,
+    "tags": [
+      "switchgear",
+      "mcb",
+      "anchor by panasonic"
+    ]
+  },
+  {
+    "id": "family_switchgear_mcb_anchor-by-panasonic-roma-mcb",
+    "categoryId": "cat_switchgear",
+    "subcategoryId": "subcat_switchgear_mcb",
+    "name": "Anchor by Panasonic Roma MCB",
+    "slug": "anchor-by-panasonic-roma-mcb",
+    "description": "Anchor by Panasonic Roma MCB product family",
+    "image": "",
+    "brandIds": [
+      "brand_anchor-by-panasonic"
+    ],
+    "featured": false,
+    "tags": [
+      "switchgear",
+      "mcb",
+      "anchor by panasonic"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_switches_legrand-myrius-switches",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_switches",
+    "name": "Legrand Myrius Switches",
+    "slug": "legrand-myrius-switches",
+    "description": "Legrand Myrius Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "switches",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_switches_legrand-arteor-switches",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_switches",
+    "name": "Legrand Arteor Switches",
+    "slug": "legrand-arteor-switches",
+    "description": "Legrand Arteor Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "switches",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_switches_anchor-by-panasonic-vision-switches",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_switches",
+    "name": "Anchor by Panasonic Vision Switches",
+    "slug": "anchor-by-panasonic-vision-switches",
+    "description": "Anchor by Panasonic Vision Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_anchor-by-panasonic"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "switches",
+      "anchor by panasonic"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_switches_hager-insysta-switches",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_switches",
+    "name": "Hager Insysta Switches",
+    "slug": "hager-insysta-switches",
+    "description": "Hager Insysta Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_hager"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "switches",
+      "hager"
+    ]
+  },
+  {
+    "id": "family_control-gear-and-signalling-devices_push-buttons_legrand-lyncus-push-buttons",
+    "categoryId": "cat_control-gear-and-signalling-devices",
+    "subcategoryId": "subcat_control-gear-and-signalling-devices_push-buttons",
+    "name": "Legrand Lyncus Push Buttons",
+    "slug": "legrand-lyncus-push-buttons",
+    "description": "Legrand Lyncus Push Buttons product family",
+    "image": "",
+    "brandIds": [
+      "brand_legrand"
+    ],
+    "featured": false,
+    "tags": [
+      "control gear & signalling devices",
+      "push buttons",
+      "legrand"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_switches_goldmedal-switches",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_switches",
+    "name": "Goldmedal Switches",
+    "slug": "goldmedal-switches",
+    "description": "Goldmedal Switches product family",
+    "image": "",
+    "brandIds": [
+      "brand_goldmedal"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "switches",
+      "goldmedal"
+    ]
+  },
+  {
+    "id": "family_switches-and-sockets_fan-regulators_goldmedal-fan-regulators",
+    "categoryId": "cat_switches-and-sockets",
+    "subcategoryId": "subcat_switches-and-sockets_fan-regulators",
+    "name": "Goldmedal Fan Regulators",
+    "slug": "goldmedal-fan-regulators",
+    "description": "Goldmedal Fan Regulators product family",
+    "image": "",
+    "brandIds": [
+      "brand_goldmedal"
+    ],
+    "featured": false,
+    "tags": [
+      "switches and sockets",
+      "fan regulators",
+      "goldmedal"
+    ]
+  }
+]
